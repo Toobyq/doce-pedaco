@@ -4,18 +4,19 @@
    Preços e custos são SUGESTÕES para começar; ajuste à região.
    ============================================================ */
 window.DP_IDEIAS = {
-  atualizadoEm: "2026-11-28T07:20:00-03:00",
+  atualizadoEm: "2026-11-29T07:30:00-03:00",
   // proximaRevisao: a rotina diária confere novidades; às segundas revisa tudo
-  semana: "28 de novembro a 4 de dezembro de 2026",
-  resumo: "Dezembro está chegando e as encomendas de docerias costumam subir, com panetones, caixas de presente e sobremesas de ceia puxando a procura. Em alta também estão doces em camadas, mini porções e kits bonitos para presentear, além de salgados assados mais leves. Para a Doce Pedaço, vale abrir logo as encomendas de caixinhas e deixar uma opção sem leite ou vegana na fornada.",
+  semana: "29 de novembro a 5 de dezembro de 2026",
+  resumo: "Faltando pouco para o Natal, o panetone segue como estrela, agora com sabores como cupuaçu, pistache e gergelim preto, e com recheios inspirados em sobremesas famosas. Pavês, caixinhas para presentear e doces em camadas continuam fortes, e vale ter uma opção sem açúcar ou sem glúten na fornada. Para o Réveillon, sobremesas com uva e frutas combinam com a tradição da virada.",
 
   emAlta: [
-    {"titulo": "Panetone com sabor afetivo e releituras", "texto": "A Exame traz tendências de panetone para 2026: fermentação natural, chocolates especiais, sabores brasileiros e releituras de clássicos. Um panetone trufado de brigadeiro segue o clima.", "fonte": {"nome": "Exame", "url": "https://exame.com/casual/tendencias-de-panetone-para-2026/"}, "ideia": "panetone-trufado"},
-    {"titulo": "Encomendas de doceria sobem em dezembro", "texto": "A Folha de Pernambuco informa que as encomendas de docerias sobem entre 5% e 10% em dezembro, por causa de Natal e Ano Novo. Vale abrir a agenda de encomendas agora.", "fonte": {"nome": "Folha de Pernambuco", "url": "https://www.folhape.com.br/economia/docerias-ganham-alta-demanda-neste-fim-de-ano/251481/"}, "ideia": "bombom-natal"},
-    {"titulo": "Caixas de doces para presentear", "texto": "A Tribuna de Jundiaí mostra uma confeiteira local vendendo caixas presenteáveis com 36, 49 e 64 doces, por R$ 102, R$ 139 e R$ 182, com encomendas até 18 de dezembro. Boa referência para montar caixinhas.", "fonte": {"nome": "Tribuna de Jundiaí", "url": "https://tribunadejundiai.com.br/gastronomia/dona-so-doces-lembrancas-prepara-deliciosas-caixas-presenteaveis-para-o-natal/"}, "ideia": "bombom-natal"},
+    {"titulo": "Panetone com cupuaçu, pistache e gergelim preto", "texto": "O Diário do Litoral conta que o Natal de 2026 terá panetones com cupuaçu, gergelim preto e pistache, além de recheios inspirados em sobremesas famosas e doces brasileiros. Dá para inspirar o seu panetone trufado.", "fonte": {"nome": "Diário do Litoral", "url": "https://www.diariodolitoral.com.br/variedades/natal-de-2026-tera-panetones-com-cupuacu-gergelim-preto-e-pistache-alem-de-recheios-inspirados-em-sobremesas-famosas-e-doces-brasileiros/"}, "ideia": "panetone-trufado"},
+    {"titulo": "Pavê e sobremesas de ceia reinventadas", "texto": "A Tenda lista torta holandesa, bem-casado gourmet, petit gateau natalino e mousse de frutas vermelhas como sobremesas de Natal sofisticadas. Pavê e panetone recheado seguem como favoritos, ganhando versões novas a cada ano.", "fonte": {"nome": "Tenda Atacado", "url": "https://www.tendaatacado.com.br/dicas/doces-de-natal/"}, "ideia": "pave-pote"},
+    {"titulo": "Encomendas de doceria sobem em dezembro", "texto": "A Folha de Pernambuco informa que as encomendas de docerias sobem em dezembro, por causa de Natal e Ano Novo. Vale abrir a agenda de encomendas agora.", "fonte": {"nome": "Folha de Pernambuco", "url": "https://www.folhape.com.br/economia/docerias-ganham-alta-demanda-neste-fim-de-ano/251481/"}, "ideia": "bombom-natal"},
+    {"titulo": "Caixas de doces para presentear", "texto": "A Tribuna de Jundiaí mostra uma confeiteira local vendendo caixas presenteáveis com 36, 49 e 64 doces, com encomendas até 18 de dezembro. Boa referência para montar caixinhas.", "fonte": {"nome": "Tribuna de Jundiaí", "url": "https://tribunadejundiai.com.br/gastronomia/dona-so-doces-lembrancas-prepara-deliciosas-caixas-presenteaveis-para-o-natal/"}, "ideia": "bombom-natal"},
     {"titulo": "Camadas, minis e kits", "texto": "O Portal de Prefeitura cita doces em camadas, texturas contrastantes, formatos mini e kits, além de menos açúcar e versões veganas ou fitness. Os potinhos de pavê combinam com tudo isso.", "fonte": {"nome": "Portal de Prefeitura", "url": "https://portaldeprefeitura.com.br/curiosidades/sobremesas-em-alta/607802/"}, "ideia": "pave-pote"},
-    {"titulo": "Salgados assados e mais leves", "texto": "O guia do Labra diz que, em 2026, a tendência é equilibrar fritos e assados: empadinhas e esfihas ganham espaço por serem mais leves e práticas. Também cita opções veganas e sem glúten.", "fonte": {"nome": "Labra", "url": "https://labra.com.br/?p=12183"}, "ideia": "empadinha"},
-    {"titulo": "Loja própria e embalagem com carinho", "texto": "A Nuvemshop destaca que vender kits presenteáveis em loja própria evita a comissão de cerca de 30% dos apps de entrega, e que embalagem bonita e cartão personalizado ajudam nas vendas.", "fonte": {"nome": "Nuvemshop", "url": "https://www.nuvemshop.com.br/blog/doces-natalinos-para-vender/"}, "ideia": "bombom-natal"}
+    {"titulo": "Opção low carb, sem glúten ou zero açúcar no Natal", "texto": "Um guia da Stone para confeiteiros recomenda ter opções low carb, sem glúten ou zero açúcar para atender clientes com restrições. Uma fornada pequena dessas já ajuda.", "fonte": {"nome": "Stone", "url": "https://conteudo.stone.com.br/doces-para-vender-no-natal/"}, "ideia": "brw-lowcarb"},
+    {"titulo": "Sobremesas com uva para a virada", "texto": "As listas de sobremesa de Ano Novo do TudoGostoso trazem receitas fáceis para o Réveillon, e a uva é a fruta mais ligada à tradição da virada. Uma versão em potinho pode virar lembrança da Doce Pedaço.", "fonte": {"nome": "TudoGostoso", "url": "https://www.tudogostoso.com.br/noticias/sobremesa-para-ano-novo-aqui-estao-20-receitas-faceis-de-doces-perfeitos-para-servir-no-reveillon-a17515.htm"}, "ideia": "pave-pote"}
   ],
 
   fontes: [
@@ -39,7 +40,11 @@ window.DP_IDEIAS = {
     {"nome":"Mercado de doces (O Hoje)","url":"https://ohoje.com/2025/12/09/mercado-de-doces/"},
     {"nome":"Panetone sem glúten e vegano (Guia o Melhor)","url":"https://guiaomelhor.com.br/melhor-panetone-sem-gluten"},
     {"nome":"Docerias em alta no fim de ano (Folha de Pernambuco)","url":"https://www.folhape.com.br/economia/docerias-ganham-alta-demanda-neste-fim-de-ano/251481/"},
-    {"nome":"Caixas presenteáveis de Natal (Tribuna de Jundiaí)","url":"https://tribunadejundiai.com.br/gastronomia/dona-so-doces-lembrancas-prepara-deliciosas-caixas-presenteaveis-para-o-natal/"}
+    {"nome":"Caixas presenteáveis de Natal (Tribuna de Jundiaí)","url":"https://tribunadejundiai.com.br/gastronomia/dona-so-doces-lembrancas-prepara-deliciosas-caixas-presenteaveis-para-o-natal/"},
+    {"nome":"Panetones de 2026 com cupuaçu e pistache (Diário do Litoral)","url":"https://www.diariodolitoral.com.br/variedades/natal-de-2026-tera-panetones-com-cupuacu-gergelim-preto-e-pistache-alem-de-recheios-inspirados-em-sobremesas-famosas-e-doces-brasileiros/"},
+    {"nome":"Doces de Natal para a ceia (Tenda Atacado)","url":"https://www.tendaatacado.com.br/dicas/doces-de-natal/"},
+    {"nome":"Doces para vender no Natal (Stone)","url":"https://conteudo.stone.com.br/doces-para-vender-no-natal/"},
+    {"nome":"Sobremesas de Ano Novo (TudoGostoso)","url":"https://www.tudogostoso.com.br/noticias/sobremesa-para-ano-novo-aqui-estao-20-receitas-faceis-de-doces-perfeitos-para-servir-no-reveillon-a17515.htm"}
   ],
 
   // abas: doces · biscoitos · salgados · veganos · light
