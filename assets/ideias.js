@@ -4,19 +4,18 @@
    Preços e custos são SUGESTÕES para começar; ajuste à região.
    ============================================================ */
 window.DP_IDEIAS = {
-  atualizadoEm: "2026-11-29T07:30:00-03:00",
+  atualizadoEm: "2026-11-30T07:30:00-03:00",
   // proximaRevisao: a rotina diária confere novidades; às segundas revisa tudo
-  semana: "29 de novembro a 5 de dezembro de 2026",
-  resumo: "Faltando pouco para o Natal, o panetone segue como estrela, agora com sabores como cupuaçu, pistache e gergelim preto, e com recheios inspirados em sobremesas famosas. Pavês, caixinhas para presentear e doces em camadas continuam fortes, e vale ter uma opção sem açúcar ou sem glúten na fornada. Para o Réveillon, sobremesas com uva e frutas combinam com a tradição da virada.",
+  semana: "30 de novembro a 6 de dezembro de 2026",
+  resumo: "Dezembro chegou e as encomendas de doceria costumam subir com Natal e Ano Novo, então vale abrir a agenda logo. O panetone segue com sabores brasileiros e releituras, e o brownie caramelizado aparece como aposta para 2026. Para a virada, sobremesas geladas e de preparo antecipado, como pavê, pudim e banoffee, facilitam a vida de quem encomenda.",
 
   emAlta: [
-    {"titulo": "Panetone com cupuaçu, pistache e gergelim preto", "texto": "O Diário do Litoral conta que o Natal de 2026 terá panetones com cupuaçu, gergelim preto e pistache, além de recheios inspirados em sobremesas famosas e doces brasileiros. Dá para inspirar o seu panetone trufado.", "fonte": {"nome": "Diário do Litoral", "url": "https://www.diariodolitoral.com.br/variedades/natal-de-2026-tera-panetones-com-cupuacu-gergelim-preto-e-pistache-alem-de-recheios-inspirados-em-sobremesas-famosas-e-doces-brasileiros/"}, "ideia": "panetone-trufado"},
-    {"titulo": "Pavê e sobremesas de ceia reinventadas", "texto": "A Tenda lista torta holandesa, bem-casado gourmet, petit gateau natalino e mousse de frutas vermelhas como sobremesas de Natal sofisticadas. Pavê e panetone recheado seguem como favoritos, ganhando versões novas a cada ano.", "fonte": {"nome": "Tenda Atacado", "url": "https://www.tendaatacado.com.br/dicas/doces-de-natal/"}, "ideia": "pave-pote"},
-    {"titulo": "Encomendas de doceria sobem em dezembro", "texto": "A Folha de Pernambuco informa que as encomendas de docerias sobem em dezembro, por causa de Natal e Ano Novo. Vale abrir a agenda de encomendas agora.", "fonte": {"nome": "Folha de Pernambuco", "url": "https://www.folhape.com.br/economia/docerias-ganham-alta-demanda-neste-fim-de-ano/251481/"}, "ideia": "bombom-natal"},
-    {"titulo": "Caixas de doces para presentear", "texto": "A Tribuna de Jundiaí mostra uma confeiteira local vendendo caixas presenteáveis com 36, 49 e 64 doces, com encomendas até 18 de dezembro. Boa referência para montar caixinhas.", "fonte": {"nome": "Tribuna de Jundiaí", "url": "https://tribunadejundiai.com.br/gastronomia/dona-so-doces-lembrancas-prepara-deliciosas-caixas-presenteaveis-para-o-natal/"}, "ideia": "bombom-natal"},
-    {"titulo": "Camadas, minis e kits", "texto": "O Portal de Prefeitura cita doces em camadas, texturas contrastantes, formatos mini e kits, além de menos açúcar e versões veganas ou fitness. Os potinhos de pavê combinam com tudo isso.", "fonte": {"nome": "Portal de Prefeitura", "url": "https://portaldeprefeitura.com.br/curiosidades/sobremesas-em-alta/607802/"}, "ideia": "pave-pote"},
-    {"titulo": "Opção low carb, sem glúten ou zero açúcar no Natal", "texto": "Um guia da Stone para confeiteiros recomenda ter opções low carb, sem glúten ou zero açúcar para atender clientes com restrições. Uma fornada pequena dessas já ajuda.", "fonte": {"nome": "Stone", "url": "https://conteudo.stone.com.br/doces-para-vender-no-natal/"}, "ideia": "brw-lowcarb"},
-    {"titulo": "Sobremesas com uva para a virada", "texto": "As listas de sobremesa de Ano Novo do TudoGostoso trazem receitas fáceis para o Réveillon, e a uva é a fruta mais ligada à tradição da virada. Uma versão em potinho pode virar lembrança da Doce Pedaço.", "fonte": {"nome": "TudoGostoso", "url": "https://www.tudogostoso.com.br/noticias/sobremesa-para-ano-novo-aqui-estao-20-receitas-faceis-de-doces-perfeitos-para-servir-no-reveillon-a17515.htm"}, "ideia": "pave-pote"}
+    {"titulo": "Panetone com fermentação natural e sabores brasileiros", "texto": "A Exame fala em panetones de 2026 com fermentação natural, chocolates especiais, sabores brasileiros e releituras de clássicos. Dá para inspirar o seu panetone trufado.", "fonte": {"nome": "Exame", "url": "https://exame.com/casual/tendencias-de-panetone-para-2026/"}, "ideia": "panetone-trufado"},
+    {"titulo": "Encomendas de doceria sobem em dezembro", "texto": "A Folha de Pernambuco informa que as encomendas de docerias aumentam entre 5% e 10% em dezembro, por causa de Natal e Ano Novo. Abra a agenda de encomendas agora.", "fonte": {"nome": "Folha de Pernambuco", "url": "https://www.folhape.com.br/economia/docerias-ganham-alta-demanda-neste-fim-de-ano/251481/"}, "ideia": "bombom-natal"},
+    {"titulo": "Brownie caramelizado", "texto": "O TudoGostoso sugere que o brownie caramelizado, com casquinha crocante e banho de caramelo, pode virar o doce mais comentado de 2026. Combina com o brownie de caramelo e flor de sal.", "fonte": {"nome": "TudoGostoso", "url": "https://www.tudogostoso.com.br/noticias/o-brownie-caramelizado-que-pode-virar-o-doce-mais-comentado-de-2026-e-o-novo-morango-do-amor-das-confeitarias-a26610.htm"}, "ideia": "brw-caramelo"},
+    {"titulo": "Cookie butter e brookie em alta (dados dos EUA)", "texto": "A Tastewise aponta cookie butter e manteiga queimada entre os sabores de brownie que mais crescem entre americanos, e cita o brookie nos cardápios de delivery. É dado dos EUA, mas combina com o seu brownie de biscoff.", "fonte": {"nome": "Tastewise", "url": "https://tastewise.io/blog/brownie-trends"}, "ideia": "brw-biscoff"},
+    {"titulo": "Panetones sem glúten, sem lactose e sem açúcar", "texto": "A CNN Brasil mostra panetones sem glúten, sem lactose e sem açúcar refinado chegando às prateleiras de São Paulo. Uma opção especial na fornada atende quem tem restrição.", "fonte": {"nome": "CNN Brasil", "url": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/panetones-sem-gluten-lactose-e-acucar-refinado-ganham-as-prateleiras-de-sp/"}, "ideia": "brw-lowcarb"},
+    {"titulo": "Sobremesas geladas e de preparo antecipado para a virada", "texto": "A Tenda lembra que gelatinas podem ser feitas dias antes e cita as moedas de chocolate como símbolo de prosperidade. Outras listas de Ano Novo trazem pudim, pavê e banoffee como opções para a ceia.", "fonte": {"nome": "Tenda Atacado", "url": "https://www.tendaatacado.com.br/dicas/sobremesa-de-ano-novo/"}, "ideia": "moedas-chocolate"}
   ],
 
   fontes: [
@@ -44,7 +43,10 @@ window.DP_IDEIAS = {
     {"nome":"Panetones de 2026 com cupuaçu e pistache (Diário do Litoral)","url":"https://www.diariodolitoral.com.br/variedades/natal-de-2026-tera-panetones-com-cupuacu-gergelim-preto-e-pistache-alem-de-recheios-inspirados-em-sobremesas-famosas-e-doces-brasileiros/"},
     {"nome":"Doces de Natal para a ceia (Tenda Atacado)","url":"https://www.tendaatacado.com.br/dicas/doces-de-natal/"},
     {"nome":"Doces para vender no Natal (Stone)","url":"https://conteudo.stone.com.br/doces-para-vender-no-natal/"},
-    {"nome":"Sobremesas de Ano Novo (TudoGostoso)","url":"https://www.tudogostoso.com.br/noticias/sobremesa-para-ano-novo-aqui-estao-20-receitas-faceis-de-doces-perfeitos-para-servir-no-reveillon-a17515.htm"}
+    {"nome":"Sobremesas de Ano Novo (TudoGostoso)","url":"https://www.tudogostoso.com.br/noticias/sobremesa-para-ano-novo-aqui-estao-20-receitas-faceis-de-doces-perfeitos-para-servir-no-reveillon-a17515.htm"},
+    {"nome": "Panetones sem glúten e sem lactose (CNN Brasil)", "url": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/panetones-sem-gluten-lactose-e-acucar-refinado-ganham-as-prateleiras-de-sp/"},
+    {"nome": "Brownie caramelizado em 2026 (TudoGostoso)", "url": "https://www.tudogostoso.com.br/noticias/o-brownie-caramelizado-que-pode-virar-o-doce-mais-comentado-de-2026-e-o-novo-morango-do-amor-das-confeitarias-a26610.htm"},
+    {"nome": "Tendências de brownie (Tastewise)", "url": "https://tastewise.io/blog/brownie-trends"}
   ],
 
   // abas: doces · biscoitos · salgados · veganos · light
@@ -59,7 +61,7 @@ window.DP_IDEIAS = {
       descricao: "Metade brownie, metade massa de cookie, assados juntos. O corte rende vídeo lindo (e combina com o seu cookie cake!).",
       dica: "Massa de brownie no fundo e bolinhas de massa de cookie por cima. Assa um pouco menos que o brownie normal.",
       preco: 13, custo: 4.5, validade: "5 dias", dificuldade: 2 },
-    { id: "brw-caramelo", aba: "doces", categoria: "Brownies", nome: "Brownie de caramelo com flor de sal", emAlta: false, tags: [],
+    { id: "brw-caramelo", aba: "doces", categoria: "Brownies", nome: "Brownie de caramelo com flor de sal", emAlta: true, tags: [],
       descricao: "Brownie com fio de caramelo salgado e pitadinha de flor de sal.",
       dica: "Caramelo: açúcar até dourar, creme de leite morno e manteiga. Deixa esfriar antes de rechear.",
       preco: 14, custo: 4.5, validade: "5 dias", dificuldade: 2 },
@@ -83,6 +85,18 @@ window.DP_IDEIAS = {
       descricao: "Camadas de biscoito, creme e chocolate num potinho de 250 ml, com laço vermelho.",
       dica: "Creme branco (leite, leite condensado, gemas e amido) e ganache. Monta frio. O laço faz metade da venda!",
       preco: 18, custo: 6, validade: "3 dias (geladeira)", dificuldade: 1 },
+    { id: "moedas-chocolate", aba: "doces", categoria: "Réveillon", nome: "Moedinhas de chocolate da prosperidade", emAlta: true, tags: ["Réveillon"],
+      descricao: "Moedas de chocolate douradas em saquinho, para a ceia da virada.",
+      dica: "Forminha de silicone de moeda, chocolate ao leite e pó dourado comestível. Saquinho com 8 e etiqueta de 'bom 2027!'.",
+      preco: 15, custo: 4.5, validade: "30 dias", dificuldade: 1 },
+    { id: "banoffee-pote", aba: "doces", categoria: "Potes", nome: "Banoffee no pote", emAlta: true, tags: ["Réveillon"],
+      descricao: "Camadas de biscoito, doce de leite, banana e chantilly num potinho gelado.",
+      dica: "Monta no dia anterior e deixa na geladeira. Banana por cima só na hora, para não escurecer.",
+      preco: 17, custo: 5.5, validade: "2 dias (geladeira)", dificuldade: 1 },
+    { id: "pudim-mini", aba: "doces", categoria: "Réveillon", nome: "Mini pudim de leite condensado", emAlta: false, tags: ["Réveillon"],
+      descricao: "Pudim em forminhas individuais, clássico da ceia de Ano Novo.",
+      dica: "Banho-maria em forno baixo para não furar. Desenforma gelado e leva em potinho com tampa.",
+      preco: 9, custo: 2.8, validade: "4 dias (geladeira)", dificuldade: 1 },
     { id: "bolo-cumaru", aba: "doces", categoria: "Bolos", nome: "Bolo no pote de cupuaçu com chocolate", emAlta: false, tags: [],
       descricao: "Sabor brasileiro em alta: creme de cupuaçu com bolo de chocolate.",
       dica: "A polpa de cupuaçu congelada é fácil de achar. Creme: polpa, leite condensado e creme de leite, batidos.",
