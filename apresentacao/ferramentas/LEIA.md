@@ -10,3 +10,6 @@ Tudo parte de `../roteiro-video.json` (uma cena por item: tela, chamada, título
 4. **Quadros**: `node quadros.mjs "<raiz do projeto>" quadros/` (1920×1080, um por cena).
 5. **Vídeo**: para cada cena, imagem + áudio com 0,45 s de respiro e fade de 0,35 s (ffmpeg), depois `concat`.
    O comando usado está no histórico do HANDOFF (sessão de 30/11/2026).
+6. **Obrigatório no fim**: `-c:v libx264 -profile:v high -pix_fmt yuv420p -movflags +faststart`.
+   Sem o `yuv420p`, o filtro de fade deixa o vídeo em 4:4:4, que **não toca no iPhone/Safari** (aconteceu em 01/12).
+   Confira: `ffprobe -v error -select_streams v -show_entries stream=profile,pix_fmt -of compact video.mp4` → `High` e `yuv420p`.
