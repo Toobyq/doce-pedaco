@@ -22,7 +22,7 @@ const FERRAMENTAS = [
     input_schema: { type: "object", additionalProperties: false, required: ["cliente_nome", "telefone", "itens", "data_entrega", "recebimento", "endereco", "observacao"],
       properties: { cliente_nome: { type: "string" }, telefone: str("WhatsApp da cliente, se dito"),
         itens: { type: "array", items: { type: "object", additionalProperties: false, required: ["produto", "quantidade"], properties: { produto: { type: "string" }, quantidade: { type: "integer" } } } },
-        data_entrega: str("AAAA-MM-DD"), recebimento: { type: ["string", "null"], enum: ["retirada", "entrega", null] }, endereco: str("se for entrega"), observacao: str("sabor, recado, alergia...") } } },
+        data_entrega: str("AAAA-MM-DD"), recebimento: { anyOf: [{ type: "string", enum: ["retirada", "entrega"] }, { type: "null" }] }, endereco: str("se for entrega"), observacao: str("sabor, recado, alergia...") } } },
   { name: "listar_pedidos", description: "Lista pedidos. filtro: hoje, amanha, ativos, fornada (fornada da semana), a_receber.",
     input_schema: { type: "object", additionalProperties: false, required: ["filtro"], properties: { filtro: { type: "string", enum: ["hoje", "amanha", "ativos", "fornada", "a_receber"] } } } },
   { name: "mudar_status", description: "Muda o status de um pedido pelo número.",
@@ -237,7 +237,7 @@ async function perguntarIA(texto) {
     const token = await DPSync.tokenAtual();
     const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, apikey: CFG.nuvem.chave },
       body: JSON.stringify({ messages: historico, tools: FERRAMENTAS }) });
-    if (!r.ok) throw new Error(`assistente ${r.status}`);
+    if (!r.ok) throw Object.assign(new Error(`assistente ${r.status}`), { status: r.status });
     const resp = await r.json();
     historico.push({ role: "assistant", content: resp.content });
     if (resp.stop_reason === "refusal") return "Hmm, nisso eu não consigo ajudar. Tenta perguntar de outro jeito? ♡";
@@ -310,6 +310,9 @@ function basico(original) {
   c = t.match(/(?:tira|tirar|remove|remover|esconde|esconder|exclui|excluir|apaga|apagar|desativa|desativar|some com)\s+(.+?)\s+do\s+(?:cardapio|site)/) ||
       t.match(/(?:nao vou|parei de|nao quero)\s+(?:mais\s+)?(?:vender|fazer)\s+(.+?)(?:\s+por (?:enquanto|um tempo))?[.!]*$/);
   if (c) return cardapio({ acao: "esconder", produto: limpaNome(c[1]) });
+  // "exclui a torta de limão (de vez)", sem dizer "do cardápio": só se o nome for mesmo de um doce
+  c = t.match(/^(?:exclui|excluir|apaga|apagar|remove|remover|deleta|deletar|tira|tirar)\s+(.+?)(?:\s+de vez)?[.!]*$/);
+  if (c) { const r = produtoParaEditar(limpaNome(c[1])); if (!r.erro || r.opcoes) return cardapio({ acao: "esconder", produto: limpaNome(c[1]) }); }
   c = t.match(/(?:volta|voltar|mostra|mostrar|reativa|reativar|ativa|ativar|traz|trazer)\s+(?:de volta\s+)?(.+?)\s+(?:pro|para o|no|ao)\s+(?:cardapio|site)/) ||
       t.match(/(?:voltei a|vou voltar a)\s+(?:vender|fazer)\s+(.+?)[.!]*$/);
   if (c) return cardapio({ acao: "mostrar", produto: limpaNome(c[1]) });
@@ -337,6 +340,7 @@ function basico(original) {
     return cmd("mudar_status", { numero: +num, status }, (r) => `Feito! ${r.pedido}`); }
   m = t.match(/(pagou|recebi|pago|pagamento).*?#?\s*(\d+)/) || t.match(/#?\s*(\d+).*(pagou|pago)/);
   if (m) { const num = /\d/.test(m[2]) && !/pag|receb/.test(m[2]) ? m[2] : m[1]; return cmd("registrar_pagamento", { numero: +num, valor: null }, (r) => `Anotado o pagamento 💰 ${r.pedido}`); }
+  if (/^(apaga|apagar|exclui|excluir|remove|remover|deleta|deletar|tira|tirar|cancela|cancelar)\b.*lembrete/.test(t)) return cmd("abrir_tela", { tela: "agenda" }, () => "Pra apagar um lembrete, toca nele na Agenda (já tô abrindo pra você) 📝");
   m = t.match(/(?:me )?lembr\w*\s+(?:de\s+|que\s+)?(.+)/);
   if (m) { const data = dataDita(t) || A().hoje(); const hm = t.match(/(\d{1,2})\s*(?:h|:)(\d{2})?/);
     const txt = original.replace(/^.*?lembr\w*\s+(de\s+|que\s+)?/i, "").replace(/(^|\s)(às|as)\s*\d{1,2}\s*(h|:)\s*\d{0,2}(?=\s|$|[.,!])/gi, " ").replace(/(^|\s)(hoje|amanhã|amanha)(?=\s|$|[.,!])/gi, " ").replace(/\s{2,}/g, " ").trim();
@@ -418,7 +422,7 @@ async function enviar(texto) {
     console.warn(e);
     if (cartoes.length) resposta = "Fiz o que aparece aqui embaixo, mas a internet oscilou no meio 🥺 Confere se ficou certinho?";
     else { historico.length = antes; // a IA não chegou a responder: tira a pergunta pela metade da conversa
-      resposta = basico(texto) + "\n\n(a internet tá fraquinha, então respondi no modo básico ♡)"; }
+      resposta = basico(texto) + (e.status === 503 ? "\n\n(minha inteligência está desligada agora, então respondi no modo básico ♡)" : "\n\n(a internet tá fraquinha, então respondi no modo básico ♡)"); }
   }
   pensando.remove();
   if (cartoes.length && !/^#(novo-pedido|editar-pedido)/.test(location.hash)) A().render(); // a tela de trás acompanha o que ele fez

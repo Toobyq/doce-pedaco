@@ -87,6 +87,12 @@ Deno.serve(async (req) => {
     return json(200, { content: resposta.content, stop_reason: resposta.stop_reason });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return json(429, { erro: "muitas perguntas seguidas, espera um minutinho" });
+    // chave inválida, sem permissão ou sem crédito: a IA está fora até alguém arrumar a conta
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError ||
+        (e instanceof Anthropic.BadRequestError && /credit|billing/i.test(e.message))) {
+      console.error("[assistente] IA indisponível:", e.status, e.message);
+      return json(503, { erro: "ia_indisponivel" });
+    }
     // o detalhe vai para os registros da função (supabase logs --service functions)
     console.error("[assistente] erro da API:", e instanceof Anthropic.APIError ? `${e.status} ${e.message}` : String(e));
     if (e instanceof Anthropic.APIError) return json(502, { erro: `Claude respondeu ${e.status}` });
