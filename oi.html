@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Doce Pedaço · comece aqui</title>
+  <meta name="description" content="Tudo da Doce Pedaço num lugar só: apresentação, vídeo, site das clientes e o seu caderninho.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFF9F5">
+  <meta property="og:image" content="assets/og.png">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    body { overflow-x: hidden; background: var(--papel); }
+    .w { max-width: 860px; margin: 0 auto; padding: 0 16px 90px; }
+    .capa { text-align: center; padding: 46px 0 18px; }
+    .capa img { width: 96px; filter: drop-shadow(0 10px 18px rgba(180, 77, 110, .25)); animation: oi 1s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes oi { from { transform: rotate(-18deg) scale(.8); opacity: 0; } }
+    .capa .mao { font-family: var(--f-mao); color: var(--morango); font-size: 1.9rem; font-weight: 600; display: inline-block; transform: rotate(-2deg); margin-top: 10px; }
+    .capa h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1.02; letter-spacing: -.02em; margin: 4px 0 12px; }
+    .capa h1 i { font-style: normal; color: var(--rosa); }
+    .capa p { color: var(--chocolate-2); font-size: 1.1rem; max-width: 30em; margin: 0 auto 18px; }
+    .ouvir-tudo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+    .bloco { position: relative; background: var(--leite); border-radius: 26px; padding: 30px 22px 22px; box-shadow: var(--sombra); margin-top: 34px; }
+    .bloco .n { position: absolute; top: -14px; left: 20px; background: var(--morango); color: #fff; font-family: var(--f-mao); font-size: 1.25rem; font-weight: 700; padding: 0 13px 2px; border-radius: 999px; transform: rotate(-3deg); }
+    .bloco h2 { font-size: clamp(1.5rem, 4.5vw, 1.9rem); margin: 0 0 6px; }
+    .bloco > p { color: var(--chocolate-2); margin: 0 0 14px; }
+    .tocar { display: flex; align-items: center; gap: 10px; margin: 4px 0 16px; }
+    .tocar button { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--rosa-etiqueta); color: var(--morango-escuro); font-size: 1.1rem; cursor: pointer; box-shadow: var(--sombra); }
+    .tocar button[aria-pressed="true"] { background: var(--morango); color: #fff; }
+    .tocar .barra { flex: 1; height: 8px; border-radius: 8px; background: var(--papel-2); overflow: hidden; }
+    .tocar .barra i { display: block; height: 100%; width: 0; background: var(--rosa); transition: width .25s linear; }
+    .tocar small { color: var(--cacau); font-weight: 700; min-width: 3.2em; text-align: right; }
+
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .botao { display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 12px; border-radius: 18px; background: var(--papel); border: 2px solid var(--linha); text-decoration: none; color: var(--chocolate); transition: transform .15s, border-color .15s; min-height: 92px; }
+    .botao:hover, .botao:focus-visible { transform: translateY(-2px) rotate(-.5deg); border-color: var(--rosa); }
+    .botao .ico { font-size: 1.6rem; line-height: 1; }
+    .botao b { font-weight: 900; font-size: 1rem; }
+    .botao small { color: var(--cacau); font-size: .85rem; line-height: 1.3; }
+    .botao.grande { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; background: var(--rosa-etiqueta); border-color: var(--rosa-borda); min-height: 0; }
+    .botao.grande .ico { font-size: 2.2rem; }
+
+    .video { border-radius: 20px; overflow: hidden; background: #2b1814; margin-bottom: 12px; box-shadow: var(--sombra); }
+    .video video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+
+    .falas { display: grid; gap: 8px; margin-bottom: 14px; }
+    .fala { justify-self: start; max-width: 88%; background: var(--papel); border: 2px dashed var(--linha); border-radius: 16px; padding: 8px 13px; text-decoration: none; color: var(--chocolate); font-weight: 700; }
+    .fala::before { content: "💬 "; }
+    .fala:hover { border-color: var(--rosa); }
+
+    .lista { list-style: none; padding: 0; margin: 0 0 4px; display: grid; gap: 10px; }
+    .lista li { display: flex; gap: 12px; align-items: flex-start; background: var(--papel); border-radius: 16px; padding: 12px 14px; }
+    .lista input { width: 24px; height: 24px; accent-color: var(--morango); flex: none; margin-top: 2px; }
+    .lista label { flex: 1; cursor: pointer; } .lista label b { display: block; }
+    .lista label small { color: var(--cacau); }
+    .lista li.feito label b { text-decoration: line-through; color: var(--cacau); }
+    .lista a { flex: none; align-self: center; }
+
+    .iphone { display: grid; gap: 18px; align-items: center; }
+    @media (min-width: 640px) { .iphone { grid-template-columns: 1fr 200px; } }
+    .iphone ol { margin: 0; padding-left: 22px; color: var(--chocolate-2); } .iphone li { margin: 6px 0; }
+    .qr { justify-self: center; background: #fff; padding: 12px; border-radius: 18px; box-shadow: var(--sombra); text-align: center; }
+    .qr img { width: 170px; height: 170px; display: block; }
+    .qr small { color: var(--cacau); font-weight: 700; }
+
+    .copiar { margin-top: 10px; }
+    .rodape { text-align: center; margin-top: 50px; color: var(--cacau); }
+    .rodape .mao { font-family: var(--f-mao); font-size: 1.6rem; color: var(--morango); }
+    .aviso { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(120px); background: var(--chocolate); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 800; transition: transform .3s; z-index: 50; }
+    .aviso.on { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+<main class="w">
+  <header class="capa">
+    <img src="assets/logo.svg" alt="">
+    <div class="mao">oi, que bom te ver ♡</div>
+    <h1>Tudo da <i>Doce Pedaço</i> num lugar só</h1>
+    <p>Daqui você chega em tudo: no vídeo, na apresentação, no seu site e no seu caderninho. Toca com calma, que nada quebra.</p>
+    <div class="ouvir-tudo"><button class="btn rosa" id="ouvir-tudo">▶ ouvir tudo, do começo</button><small class="muted">cada parte também tem o seu áudio</small></div>
+  </header>
+
+  <section class="bloco fita" data-audio="audio/oi/1-conhecer.m4a">
+    <span class="n">1</span>
+    <h2>Conheça o sistema</h2>
+    <p>Comece pelo vídeo. Depois, se quiser ver com calma, tem a apresentação completa e um passo a passo curtinho.</p>
+    <div class="tocar"></div>
+    <div class="video"><video src="apresentacao/video-doce-pedaco.mp4" controls playsinline preload="metadata" poster="apresentacao/telas/d-painel.jpg"></video></div>
+    <div class="grade">
+      <a class="botao" href="apresentacao/"><span class="ico">🎀</span><b>Apresentação</b><small>como tudo funciona</small></a>
+      <a class="botao" href="apresentacao/passo-a-passo.html"><span class="ico">👣</span><b>Passo a passo</b><small>9 passos curtinhos</small></a>
+      <a class="botao" href="apresentacao/video-doce-pedaco.mp4"><span class="ico">🎬</span><b>Vídeo em tela cheia</b><small>menos de 2 minutos</small></a>
+    </div>
+  </section>
+
+  <section class="bloco fita menta" data-audio="audio/oi/2-site.m4a">
+    <span class="n">2</span>
+    <h2>O site das suas clientes</h2>
+    <p>É o link da bio do Instagram. Toda terça abre a fornada, e o pedido cai sozinho no seu caderninho.</p>
+    <div class="tocar"></div>
+    <div class="grade">
+      <a class="botao grande" href="index.html"><span class="ico">🛍️</span><span><b>Abrir o site das clientes</b><br><small>veja como elas fazem o pedido</small></span></a>
+    </div>
+    <button class="btn mini claro copiar" id="copiar-site">🔗 copiar o link pra bio do Instagram</button>
+  </section>
+
+  <section class="bloco fita baunilha" data-audio="audio/oi/3-caderninho.m4a">
+    <span class="n">3</span>
+    <h2>O seu caderninho</h2>
+    <p>Cada botão leva direto pra uma parte. Na primeira vez, o Pedacinho faz um tour com você.</p>
+    <div class="tocar"></div>
+    <div class="grade">
+      <a class="botao grande" href="painel.html#inicio"><span class="ico">📒</span><span><b>Abrir o caderninho</b><br><small>a tela de início, com o seu dia</small></span></a>
+      <a class="botao" href="painel.html#fornada"><span class="ico">🧁</span><b>Fornada</b><small>limite, pausar e dias de entrega</small></a>
+      <a class="botao" href="painel.html#pedidos"><span class="ico">📝</span><b>Pedidos</b><small>todos, do site e os seus</small></a>
+      <a class="botao" href="painel.html#novo-pedido"><span class="ico">➕</span><b>Novo pedido</b><small>anotar um pedido</small></a>
+      <a class="botao" href="painel.html#cardapio"><span class="ico">🍰</span><b>Cardápio</b><small>preços, custos e fotos</small></a>
+      <a class="botao" href="painel.html#clientes"><span class="ico">💗</span><b>Clientes</b><small>cartão fidelidade</small></a>
+      <a class="botao" href="painel.html#agenda"><span class="ico">📅</span><b>Agenda</b><small>lembretes e entregas</small></a>
+      <a class="botao" href="painel.html#ideias"><span class="ico">✨</span><b>Ideias</b><small>o que está em alta</small></a>
+      <a class="botao" href="painel.html#divulgacao"><span class="ico">📸</span><b>Divulgação</b><small>artes e legendas prontas</small></a>
+      <a class="botao" href="painel.html#rotina"><span class="ico">☀️</span><b>Rotina</b><small>o checklist da semana</small></a>
+      <a class="botao" href="painel.html#resultados"><span class="ico">📊</span><b>Resultados</b><small>vendas e lucro do mês</small></a>
+      <a class="botao" href="painel.html#ajustes"><span class="ico">⚙️</span><b>Ajustes</b><small>WhatsApp, Pix e mais</small></a>
+    </div>
+  </section>
+
+  <section class="bloco fita lavanda" data-audio="audio/oi/4-pedacinho.m4a">
+    <span class="n">4</span>
+    <h2>O Pedacinho, seu assistente</h2>
+    <p>Toque no bolinho no cantinho do caderninho e peça, escrevendo ou falando. Ou toque numa dessas frases pra experimentar:</p>
+    <div class="tocar"></div>
+    <div class="falas">
+      <a class="fala" href="painel.html#pedacinho/o que tenho pra hoje?">o que tenho pra hoje?</a>
+      <a class="fala" href="painel.html#pedacinho/como tá meu cardápio?">como tá meu cardápio?</a>
+      <a class="fala" href="painel.html#pedacinho/me dá uma ideia de legenda pro Instagram">me dá uma ideia de legenda pro Instagram</a>
+      <a class="fala" href="painel.html#pedacinho/quanto vendi esse mês?">quanto vendi esse mês?</a>
+    </div>
+    <div class="grade">
+      <a class="botao grande" href="painel.html#pedacinho"><span class="ico">🎂</span><span><b>Falar com o Pedacinho</b><br><small>pede qualquer coisa ♡</small></span></a>
+    </div>
+  </section>
+
+  <section class="bloco fita" data-audio="audio/oi/5-primeiros-passos.m4a">
+    <span class="n">5</span>
+    <h2>Primeiros passos</h2>
+    <p>Três coisinhas antes da primeira fornada. Marque conforme for fazendo.</p>
+    <div class="tocar"></div>
+    <ul class="lista" id="passos">
+      <li><input type="checkbox" id="p1"><label for="p1"><b>Colocar o WhatsApp da loja</b><small>Ajustes → WhatsApp da Doce Pedaço, com DDD</small></label><a class="btn mini claro" href="painel.html#ajustes">abrir</a></li>
+      <li><input type="checkbox" id="p2"><label for="p2"><b>Colocar a chave Pix</b><small>Ajustes → chave Pix. Ela vai nas mensagens de cobrança</small></label><a class="btn mini claro" href="painel.html#ajustes">abrir</a></li>
+      <li><input type="checkbox" id="p3"><label for="p3"><b>Conferir os preços do cardápio</b><small>os de agora são sugestões: mude à vontade</small></label><a class="btn mini claro" href="painel.html#cardapio">abrir</a></li>
+      <li><input type="checkbox" id="p4"><label for="p4"><b>Fazer o tour com o Pedacinho</b><small>aparece sozinho na primeira vez; depois fica em Ajustes</small></label><a class="btn mini claro" href="painel.html#inicio">abrir</a></li>
+    </ul>
+  </section>
+
+  <section class="bloco fita menta" data-audio="audio/oi/6-iphone.m4a">
+    <span class="n">6</span>
+    <h2>No seu iPhone, como app</h2>
+    <div class="tocar"></div>
+    <div class="iphone">
+      <ol>
+        <li>Aponte a câmera do iPhone pro código, ou abra esta página no <b>Safari</b>.</li>
+        <li>Toque em <b>Abrir o caderninho</b>.</li>
+        <li>Toque em <b>Compartilhar</b> (o quadradinho com a setinha) → <b>Adicionar à Tela de Início</b>.</li>
+        <li>Pronto: o caderninho fica com o ícone da Doce Pedaço, igual a um app.</li>
+      </ol>
+      <div class="qr"><img src="assets/qr-oi.svg" alt="Código para abrir esta página no celular"><small>abre esta página</small></div>
+    </div>
+  </section>
+
+  <footer class="rodape"><div class="mao">feito com carinho, pra você ♡</div><small>guarde esta página nos favoritos: ela é o seu ponto de partida</small></footer>
+</main>
+<div class="aviso" id="aviso"></div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const aviso = (t) => { const a = $("#aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2200); };
+  const ler = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+  // áudios: um tocador por parte + "ouvir tudo" em sequência
+  const blocos = [...document.querySelectorAll("[data-audio]")];
+  let seq = false, atual = null;
+  const mmss = (s) => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "";
+  blocos.forEach((b, i) => {
+    const a = new Audio(b.dataset.audio); a.preload = "none";
+    const t = $(".tocar", b); t.innerHTML = `<button aria-pressed="false" aria-label="Ouvir esta parte">▶</button><div class="barra"><i></i></div><small>ouvir</small>`;
+    const bt = $("button", t), barra = $(".barra i", t), tempo = $("small", t);
+    b._audio = a;
+    bt.onclick = () => { seq = false; a.paused ? tocar(i) : a.pause(); };
+    a.onplay = () => { bt.textContent = "❚❚"; bt.setAttribute("aria-pressed", "true"); };
+    a.onpause = () => { bt.textContent = "▶"; bt.setAttribute("aria-pressed", "false"); };
+    a.ontimeupdate = () => { barra.style.width = (a.currentTime / a.duration * 100 || 0) + "%"; tempo.textContent = mmss(a.duration - a.currentTime); };
+    a.onended = () => { barra.style.width = "100%"; if (seq && blocos[i + 1]) tocar(i + 1); else seq = false; };
+  });
+  function tocar(i) {
+    blocos.forEach((b, k) => { if (k !== i) b._audio.pause(); });
+    document.querySelectorAll("video").forEach((v) => v.pause());
+    atual = blocos[i]; atual.scrollIntoView({ behavior: "smooth", block: "start" });
+    atual._audio.play().catch(() => aviso("Toque de novo pra ouvir ♡"));
+  }
+  $("#ouvir-tudo").onclick = () => { seq = true; tocar(0); };
+  document.querySelectorAll("video").forEach((v) => v.addEventListener("play", () => { seq = false; blocos.forEach((b) => b._audio.pause()); }));
+
+  // copiar o link do site das clientes
+  $("#copiar-site").onclick = async () => {
+    const url = new URL("index.html", location.href).href;
+    try { await navigator.clipboard.writeText(url); aviso("Link copiado! Cole na bio ✨"); }
+    catch { prompt("Copie o link:", url); }
+  };
+
+  // primeiros passos: lembra o que ela já marcou (só neste aparelho)
+  const feitos = ler("docepedaco:oi-passos") || {};
+  document.querySelectorAll("#passos input").forEach((c) => {
+    const li = c.closest("li"); c.checked = !!feitos[c.id]; li.classList.toggle("feito", c.checked);
+    c.onchange = () => { feitos[c.id] = c.checked; gravar("docepedaco:oi-passos", feitos); li.classList.toggle("feito", c.checked); if (c.checked) aviso("Ebaa! ✓"); };
+  });
+})();
+</script>
+</body>
+</html>
