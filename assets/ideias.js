@@ -4,19 +4,19 @@
    Preços e custos são SUGESTÕES para começar; ajuste à região.
    ============================================================ */
 window.DP_IDEIAS = {
-  atualizadoEm: "2026-12-06T07:20:00-03:00",
+  atualizadoEm: "2026-12-07T07:10:00-03:00",
   // proximaRevisao: a rotina diária confere novidades; às segundas revisa tudo
-  semana: "30 de novembro a 6 de dezembro de 2026",
-  resumo: "Faltam poucas semanas para o Natal e a virada, e o que aparece nas notícias são panetones com cítricos e chocolates especiais e sobremesas geladas, feitas com antecedência, para o calor do Réveillon. Logo depois vem o Dia de Reis, em 6 de janeiro, e vale ficar de olho no bolo de reis. Seguem em alta as opções com menos açúcar, sem glúten e veganas, então ter uma delas na fornada ajuda.",
+  semana: "7 a 13 de dezembro de 2026",
+  resumo: "Natal e virada estão logo ali, e o que aparece nas notícias são panetones de fermentação natural, sobremesas geladas para o calor do Réveillon e o cupuaçu como sabor brasileiro da vez. Depois vem o Dia de Reis, em 6 de janeiro. Seguem pedidos por opções com menos açúcar e veganas, e os assados mais leves, como a empadinha, também têm espaço.",
 
   emAlta: [
-    {"titulo": "Panetone com cítricos e chocolates especiais", "texto": "A Exame aponta para os panetones de 2026: fermentação natural, chocolates especiais (como os bean to bar) e frutas cítricas cristalizadas, como laranja e limão-siciliano. Um panetone trufado caprichado combina com isso.", "fonte": {"nome": "Exame", "url": "https://exame.com/casual/tendencias-de-panetone-para-2026/"}, "ideia": "panetone-trufado"},
-    {"titulo": "Sobremesas geladas para o Réveillon", "texto": "O Correio Braziliense (25/11/2026) sugere sobremesas geladas com frutas frescas e cremes delicados para a ceia, escolhendo uma sobremesa principal e deixando a base pronta com antecedência para gelar. Potinhos combinam.", "fonte": {"nome": "Correio Braziliense", "url": "https://www.correiobraziliense.com.br/cbradar/sobremesas-geladas-para-o-reveillon-opcoes-para-os-dias-mais-quentes/"}, "ideia": "pave-pote"},
-    {"titulo": "Banoffee, a sobremesa de banana", "texto": "O Mobills destaca o banoffee (banana, doce de leite, chantilly e canela) como escolha de tendência mundial para o Ano Novo. Um banoffee de pote vai bem na virada.", "fonte": {"nome": "Mobills", "url": "https://www.mobills.com.br/blog/dicas/sobremesa-ano-novo-receitas-economicas/"}, "ideia": "banoffee-pote"},
-    {"titulo": "Dia de Reis: bolo de reis nas confeitarias", "texto": "O Gironews (jan/2026) conta que confeitarias do Rio celebraram o Dia de Reis com bolo de reis e rosca, e a A Gazeta mostra versões com frutas brasileiras. Para 6 de janeiro, dá para testar uma versão pequena.", "fonte": {"nome": "Gironews", "url": "https://gironews.com/food-service/confeitarias-e-padarias-planejam-celebrar-o-dia-de-reis-com-tortas-bolos-e-roscas-tradicionais-no-rj/"}, "ideia": ""},
-    {"titulo": "Doces sem açúcar e sem glúten deixaram de ser nicho", "texto": "Uma matéria de janeiro de 2026 diz que doces sem glúten e sem açúcar deixaram de ser nicho e viraram negócio lucrativo, e a pesquisa citada pelo Mercado & Consumo mostra cinco em cada dez brasileiros optando por menos açúcar. Um brownie low carb atende esse público.", "fonte": {"nome": "Mercado & Consumo", "url": "https://mercadoeconsumo.com.br/16/12/2025/economia/brasileiros-optam-por-habitos-mais-saudaveis-e-buscam-alimentos-com-menos-acucar/"}, "ideia": "brw-lowcarb"},
-    {"titulo": "Confeitaria vegana ganha espaço", "texto": "A Band (set/2025) descreve a confeitaria vegana como campo fértil para inovação, mais do que moda passageira. Um brownie vegano é um bom começo.", "fonte": {"nome": "Band", "url": "https://www.band.com.br/receitas/noticias/confeitaria-vegana-futuro-gastronomia-202509251519"}, "ideia": "brw-vegano"},
-    {"titulo": "Ingredientes brasileiros, como o cupuaçu", "texto": "O Seu Dinheiro (2026) aponta ingredientes de identidade brasileira, como o cupuaçu, entre as tendências da confeitaria. Um bolo no pote de cupuaçu é uma forma simples de testar.", "fonte": {"nome": "Seu Dinheiro", "url": "https://www.seudinheiro.com/2026/lifestyle/o-proximo-pistache-chefs-apostam-em-quais-serao-as-proximas-trends-inescapaveis-da-gastronomia-edvl/"}, "ideia": "bolo-cumaru"}
+    {"titulo": "Panetone: fermentação natural e sobremesas famosas", "texto": "A Exame aponta a fermentação natural como tendência que deve ficar, e releituras de sobremesas famosas em formato de panetone, como o banoffee. Um panetone trufado individual acompanha isso.", "fonte": {"nome": "Exame", "url": "https://exame.com/casual/tendencias-de-panetone-para-2026/"}, "ideia": "panetone-trufado"},
+    {"titulo": "Sobremesas geladas para o Réveillon", "texto": "O Correio Braziliense sugere sobremesas geladas com frutas frescas e cremes delicados para a ceia, deixando a base pronta com antecedência para gelar. Potinhos combinam.", "fonte": {"nome": "Correio Braziliense", "url": "https://www.correiobraziliense.com.br/cbradar/sobremesas-geladas-para-o-reveillon-opcoes-para-os-dias-mais-quentes/"}, "ideia": "pave-pote"},
+    {"titulo": "Cupuaçu, o sabor brasileiro da vez", "texto": "O Seu Dinheiro traz chefs apostando em ingredientes de identidade brasileira, e o confeiteiro Tiago Fabri indica o cupuaçu como protagonista da confeitaria em 2026. Um bolo no pote de cupuaçu é um bom teste.", "fonte": {"nome": "Seu Dinheiro", "url": "https://www.seudinheiro.com/2026/lifestyle/o-proximo-pistache-chefs-apostam-em-quais-serao-as-proximas-trends-inescapaveis-da-gastronomia-edvl/"}, "ideia": "bolo-cumaru"},
+    {"titulo": "Dia de Reis: bolo de reis e rosca", "texto": "O Gironews conta que confeitarias do Rio celebram o Dia de Reis com bolo de reis e rosca. Para 6 de janeiro, dá para testar uma versão pequena.", "fonte": {"nome": "Gironews", "url": "https://gironews.com/food-service/confeitarias-e-padarias-planejam-celebrar-o-dia-de-reis-com-tortas-bolos-e-roscas-tradicionais-no-rj/"}, "ideia": "bolo-reis"},
+    {"titulo": "Mercados ampliam o low carb e o low sugar", "texto": "O Supervarejo (ago/2026) diz que a demanda por alimentos low carb, low sugar e plant based leva os supermercados a ampliar essas seções. Um brownie low carb atende esse público.", "fonte": {"nome": "Supervarejo", "url": "https://supervarejo.com.br/especial/demanda-por-alimentos-low-carb-low-sugar-e-plant-based-desafia-estrategia-dos-supermercados"}, "ideia": "brw-lowcarb"},
+    {"titulo": "Doces veganos para além do público vegano", "texto": "A Band (abr/2026) relata que o interesse por chocolates veganos ultrapassa a comunidade vegana. Um brownie vegano é um bom começo.", "fonte": {"nome": "Band", "url": "https://www.band.com.br/band-multi/campinas-e-regiao/noticias/chocolates-veganos-ganham-espaco-e-impulsionam-vendas-na-pascoa-202604011654"}, "ideia": "brw-vegano"},
+    {"titulo": "Salgados assados, mais leves e práticos", "texto": "Um guia da Labra diz que os assados, como empadinhas e esfihas, ganham espaço por serem mais leves e práticos, e cita versões veganas e sem glúten. Uma empadinha cabe bem na fornada.", "fonte": {"nome": "Labra", "url": "https://labra.com.br/?p=12183"}, "ideia": "empadinha"}
   ],
 
   fontes: [
@@ -56,7 +56,10 @@ window.DP_IDEIAS = {
     {"nome": "Panetones sem glúten e sem lactose (CNN Brasil)", "url": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/panetones-sem-gluten-lactose-e-acucar-refinado-ganham-as-prateleiras-de-sp/"},
     {"nome": "Brownie caramelizado em 2026 (TudoGostoso)", "url": "https://www.tudogostoso.com.br/noticias/o-brownie-caramelizado-que-pode-virar-o-doce-mais-comentado-de-2026-e-o-novo-morango-do-amor-das-confeitarias-a26610.htm"},
     {"nome": "Tendências de brownie (Tastewise)", "url": "https://tastewise.io/blog/brownie-trends"},
-    {"nome":"Dia de Reis nas confeitarias do Rio (Gironews)","url":"https://gironews.com/food-service/confeitarias-e-padarias-planejam-celebrar-o-dia-de-reis-com-tortas-bolos-e-roscas-tradicionais-no-rj/"}
+    {"nome":"Dia de Reis nas confeitarias do Rio (Gironews)","url":"https://gironews.com/food-service/confeitarias-e-padarias-planejam-celebrar-o-dia-de-reis-com-tortas-bolos-e-roscas-tradicionais-no-rj/"},
+    {"nome":"Demanda por low carb, low sugar e plant based (Supervarejo)","url":"https://supervarejo.com.br/especial/demanda-por-alimentos-low-carb-low-sugar-e-plant-based-desafia-estrategia-dos-supermercados"},
+    {"nome":"Gelato ganha protagonismo na confeitaria (Gironews)","url":"https://gironews.com/food-service/gelato-ganha-protagonismo-na-confeitaria-brasileira/"},
+    {"nome":"Confeitaria e festas devem movimentar R$ 21 bi (Gironews)","url":"https://gironews.com/food-service/confeitaria-e-festas-devem-movimentar-r-21-bilhoes-neste-ano-aponta-levantamento/"}
   ],
 
   // abas: doces · biscoitos · salgados · veganos · light
@@ -79,7 +82,7 @@ window.DP_IDEIAS = {
       descricao: "Base de biscoito, creme de cream cheese e calda de frutas vermelhas.",
       dica: "Não vai ao forno: o creme é cream cheese, leite condensado e limão. Monta em potes de 200 ml e mantém na geladeira.",
       preco: 18, custo: 6.5, validade: "3 dias (geladeira)", dificuldade: 1 },
-    { id: "bento-cake", aba: "doces", categoria: "Bolos", nome: "Bentô cake vintage", emAlta: true, tags: [],
+    { id: "bento-cake", aba: "doces", categoria: "Bolos", nome: "Bentô cake vintage", emAlta: false, tags: [],
       descricao: "Mini bolo (10 cm) com decoração vintage de bico, em caixinha. Perfeito pra presente.",
       dica: "Bico pitanga e bico pétala, cores pastel. Faz 3 modelos fixos pra produzir rápido. Mensagem escrita em cima vende muito.",
       preco: 55, custo: 18, validade: "3 dias (geladeira)", dificuldade: 3 },
@@ -91,7 +94,7 @@ window.DP_IDEIAS = {
       descricao: "Bombons em forminhas de Papai Noel, boneco de neve, árvore e presente, recheados com farofa de biscoito ou doce de leite. Saquinho com 6 vira presente.",
       dica: "Forminha de silicone natalina. Casquinha de chocolate (temperado ou fracionado), recheio, depois fecha com mais chocolate. Gela 15 min antes de desenformar.",
       preco: 30, custo: 10, validade: "30 dias", dificuldade: 2 },
-    { id: "pave-pote", aba: "doces", categoria: "Natal", nome: "Pavê de Natal no pote", emAlta: false, tags: ["Natal"],
+    { id: "pave-pote", aba: "doces", categoria: "Natal", nome: "Pavê de Natal no pote", emAlta: true, tags: ["Natal"],
       descricao: "Camadas de biscoito, creme e chocolate num potinho de 250 ml, com laço vermelho.",
       dica: "Creme branco (leite, leite condensado, gemas e amido) e ganache. Monta frio. O laço faz metade da venda!",
       preco: 18, custo: 6, validade: "3 dias (geladeira)", dificuldade: 1 },
@@ -99,7 +102,7 @@ window.DP_IDEIAS = {
       descricao: "Moedas de chocolate douradas em saquinho, para a ceia da virada.",
       dica: "Forminha de silicone de moeda, chocolate ao leite e pó dourado comestível. Saquinho com 8 e etiqueta de 'bom 2027!'.",
       preco: 15, custo: 4.5, validade: "30 dias", dificuldade: 1 },
-    { id: "banoffee-pote", aba: "doces", categoria: "Potes", nome: "Banoffee no pote", emAlta: true, tags: ["Réveillon"],
+    { id: "banoffee-pote", aba: "doces", categoria: "Potes", nome: "Banoffee no pote", emAlta: false, tags: ["Réveillon"],
       descricao: "Camadas de biscoito, doce de leite, banana e chantilly num potinho gelado.",
       dica: "Monta no dia anterior e deixa na geladeira. Banana por cima só na hora, para não escurecer.",
       preco: 17, custo: 5.5, validade: "2 dias (geladeira)", dificuldade: 1 },
@@ -107,7 +110,7 @@ window.DP_IDEIAS = {
       descricao: "Pudim em forminhas individuais, clássico da ceia de Ano Novo.",
       dica: "Banho-maria em forno baixo para não furar. Desenforma gelado e leva em potinho com tampa.",
       preco: 9, custo: 2.8, validade: "4 dias (geladeira)", dificuldade: 1 },
-    { id: "bolo-cumaru", aba: "doces", categoria: "Bolos", nome: "Bolo no pote de cupuaçu com chocolate", emAlta: false, tags: [],
+    { id: "bolo-cumaru", aba: "doces", categoria: "Bolos", nome: "Bolo no pote de cupuaçu com chocolate", emAlta: true, tags: [],
       descricao: "Sabor brasileiro em alta: creme de cupuaçu com bolo de chocolate.",
       dica: "A polpa de cupuaçu congelada é fácil de achar. Creme: polpa, leite condensado e creme de leite, batidos.",
       preco: 17, custo: 6, validade: "3 dias (geladeira)", dificuldade: 1 },
@@ -115,6 +118,19 @@ window.DP_IDEIAS = {
       descricao: "Creme de matcha, morangos frescos e bolo branco. Pra quem gosta de novidade.",
       dica: "Pouco matcha (1 colher de chá por receita de creme) pra não amargar. Testa primeiro com amigas!",
       preco: 19, custo: 7.5, validade: "2 dias (geladeira)", dificuldade: 2 },
+
+    { id: "bolo-reis", aba: "doces", categoria: "Dia de Reis", nome: "Mini bolo de reis", emAlta: true, tags: ["Dia de Reis"],
+      descricao: "Rosca macia com frutas cristalizadas e açúcar por cima, em tamanho pequeno para 2 pessoas.",
+      dica: "Massa de pão doce com raspas de laranja. Entregue na semana de 6 de janeiro e avise as encomendas já em dezembro.",
+      preco: 38, custo: 13, validade: "3 dias", dificuldade: 3 },
+    { id: "brownietone", aba: "doces", categoria: "Natal", nome: "Brownie em formato de panetone", emAlta: false, tags: ["Natal"],
+      descricao: "Brownie úmido assado em forma de panetone, com ganache e frutas secas por cima.",
+      dica: "Use forma de papel de panetone pequena e asse em temperatura baixa. Teste uma vez antes de vender.",
+      preco: 24, custo: 8, validade: "5 dias", dificuldade: 2 },
+    { id: "rabanada-forno", aba: "doces", categoria: "Natal", nome: "Rabanada assada de doce de leite", emAlta: false, tags: ["Natal"],
+      descricao: "Rabanada de forno, mais leve que a frita, com calda de canela e recheio de doce de leite.",
+      dica: "Pão amanhecido molhado em leite e ovos, assado em forno alto virando uma vez. Caixinha com 6 unidades.",
+      preco: 26, custo: 8, validade: "3 dias", dificuldade: 1 },
 
     /* ---------- BISCOITOS E COOKIES ---------- */
     { id: "ck-biscoff", aba: "biscoitos", categoria: "Cookies", nome: "Cookie recheado de biscoff", emAlta: true, tags: [],
@@ -151,7 +167,7 @@ window.DP_IDEIAS = {
       descricao: "Massa podre crocante com recheio de alho-poró, ou de queijo com bacon.",
       dica: "Pré-assa a massa (com feijão por cima) antes do recheio, pra não ficar mole. Forminhas de 10 cm.",
       preco: 14, custo: 4.5, validade: "3 dias (geladeira)", dificuldade: 2 },
-    { id: "empadinha", aba: "salgados", categoria: "Salgados", nome: "Empadinha de frango", emAlta: false, tags: [],
+    { id: "empadinha", aba: "salgados", categoria: "Salgados", nome: "Empadinha de frango", emAlta: true, tags: [],
       descricao: "Massinha que derrete na boca. Clássico que nunca sai de moda.",
       dica: "Massa com manteiga gelada, sem sovar muito. Pincela gema com uma pitada de açúcar pra dourar.",
       preco: 7, custo: 2.2, validade: "3 dias (geladeira)", dificuldade: 2 },
