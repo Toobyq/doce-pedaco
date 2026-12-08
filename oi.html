@@ -50,6 +50,7 @@
     .video video { display: block; width: 100%; aspect-ratio: 16 / 9; }
 
     .falas { display: grid; gap: 8px; margin-bottom: 14px; }
+    .passinhos { margin: 0 0 14px; padding-left: 22px; color: var(--chocolate-2); } .passinhos li { margin: 7px 0; }
     .fala { justify-self: start; max-width: 88%; background: var(--papel); border: 2px dashed var(--linha); border-radius: 16px; padding: 8px 13px; text-decoration: none; color: var(--chocolate); font-weight: 700; }
     .fala::before { content: "💬 "; }
     .fala:hover { border-color: var(--rosa); }
@@ -118,6 +119,7 @@
     <div class="grade">
       <a class="botao grande" href="painel.html#inicio"><span class="ico">📒</span><span><b>Abrir o caderninho</b><br><small>a tela de início, com o seu dia</small></span></a>
       <a class="botao" href="painel.html#fornada"><span class="ico">🧁</span><b>Fornada</b><small>limite, pausar e dias de entrega</small></a>
+      <a class="botao" href="painel.html#forno"><span class="ico">⏲️</span><b>Forno</b><small>timer com aviso no celular</small></a>
       <a class="botao" href="painel.html#pedidos"><span class="ico">📝</span><b>Pedidos</b><small>todos, do site e os seus</small></a>
       <a class="botao" href="painel.html#novo-pedido"><span class="ico">➕</span><b>Novo pedido</b><small>anotar um pedido</small></a>
       <a class="botao" href="painel.html#cardapio"><span class="ico">🍰</span><b>Cardápio</b><small>preços, custos e fotos</small></a>
@@ -147,21 +149,54 @@
     </div>
   </section>
 
-  <section class="bloco fita" data-audio="audio/oi/5-primeiros-passos.m4a">
+  <section class="bloco fita baunilha" data-audio="audio/oi/7-forno.m4a">
     <span class="n">5</span>
+    <h2>O timer do forno</h2>
+    <p>Botou a forma no forno? Abre o Forno e toca no doce. Pode ir fazer outra coisa: o celular te chama na metade do tempo, 5 minutos antes e quando ficar pronto, mesmo bloqueado.</p>
+    <div class="tocar"></div>
+    <ol class="passinhos">
+      <li><b>Uma vez só:</b> no iPhone, o caderninho precisa estar na Tela de Início (parte 8). Abra por lá, vá em <b>Forno</b> e toque em <b>Ligar avisos no celular</b>. Chega um aviso de teste.</li>
+      <li><b>Toda fornada:</b> toque no doce (Brownie, Cookies, Bolo…), confira os minutos e toque em <b>Começar</b>. Dá pra ter várias fornadas ao mesmo tempo.</li>
+      <li>Quando tocar o alarme, tire do forno e toque em <b>Tirei do forno ✓</b>. A fornada vai para "Hoje no forno".</li>
+    </ol>
+    <div class="falas">
+      <a class="fala" href="painel.html#pedacinho/botei os brownies no forno">botei os brownies no forno</a>
+      <a class="fala" href="painel.html#pedacinho/timer de 12 min pros cookies">timer de 12 min pros cookies</a>
+      <a class="fala" href="painel.html#pedacinho/quanto falta?">quanto falta?</a>
+    </div>
+    <div class="grade">
+      <a class="botao grande" href="painel.html#forno"><span class="ico">⏲️</span><span><b>Abrir o Forno</b><br><small>começar uma fornada ou ligar os avisos</small></span></a>
+    </div>
+  </section>
+
+  <section class="bloco fita lavanda" data-audio="audio/oi/8-instagram.m4a">
+    <span class="n">6</span>
+    <h2>O seu Instagram</h2>
+    <p>Um kit pronto pra deixar o perfil lindo: nome, bio, foto, capas dos destaques e os 9 primeiros posts com legenda. É só seguir e ir marcando.</p>
+    <div class="tocar"></div>
+    <div class="grade">
+      <a class="botao grande" href="apresentacao/instagram.html"><span class="ico">📸</span><span><b>Abrir o kit do Instagram</b><br><small>tudo pronto pra copiar e postar</small></span></a>
+      <a class="botao" href="painel.html#divulgacao"><span class="ico">🗓️</span><b>Posts da semana</b><small>no caderninho, toda semana</small></a>
+    </div>
+  </section>
+
+  <section class="bloco fita" data-audio="audio/oi/5-primeiros-passos.m4a">
+    <span class="n">7</span>
     <h2>Primeiros passos</h2>
-    <p>Três coisinhas antes da primeira fornada. Marque conforme for fazendo.</p>
+    <p>Algumas coisinhas antes da primeira fornada. Marque conforme for fazendo.</p>
     <div class="tocar"></div>
     <ul class="lista" id="passos">
       <li><input type="checkbox" id="p1"><label for="p1"><b>Colocar o WhatsApp da loja</b><small>Ajustes → WhatsApp da Doce Pedaço, com DDD</small></label><a class="btn mini claro" href="painel.html#ajustes">abrir</a></li>
       <li><input type="checkbox" id="p2"><label for="p2"><b>Colocar a chave Pix</b><small>Ajustes → chave Pix. Ela vai nas mensagens de cobrança</small></label><a class="btn mini claro" href="painel.html#ajustes">abrir</a></li>
       <li><input type="checkbox" id="p3"><label for="p3"><b>Conferir os preços do cardápio</b><small>os de agora são sugestões: mude à vontade</small></label><a class="btn mini claro" href="painel.html#cardapio">abrir</a></li>
+      <li><input type="checkbox" id="p5"><label for="p5"><b>Ligar os avisos do forno</b><small>Forno → Ligar avisos no celular (no iPhone, depois de instalar)</small></label><a class="btn mini claro" href="painel.html#forno">abrir</a></li>
+      <li><input type="checkbox" id="p6"><label for="p6"><b>Arrumar o Instagram</b><small>siga o kit: leva uns 30 minutos</small></label><a class="btn mini claro" href="apresentacao/instagram.html">abrir</a></li>
       <li><input type="checkbox" id="p4"><label for="p4"><b>Fazer o tour com o Pedacinho</b><small>aparece sozinho na primeira vez; depois fica em Ajustes</small></label><a class="btn mini claro" href="painel.html#inicio">abrir</a></li>
     </ul>
   </section>
 
   <section class="bloco fita menta" data-audio="audio/oi/6-iphone.m4a">
-    <span class="n">6</span>
+    <span class="n">8</span>
     <h2>No seu iPhone, como app</h2>
     <div class="tocar"></div>
     <div class="iphone">
@@ -170,6 +205,7 @@
         <li>Toque em <b>Abrir o caderninho</b>.</li>
         <li>Toque em <b>Compartilhar</b> (o quadradinho com a setinha) → <b>Adicionar à Tela de Início</b>.</li>
         <li>Pronto: o caderninho fica com o ícone da Doce Pedaço, igual a um app.</li>
+        <li>Abra pelo ícone, entre na sua conta e, no <b>Forno</b>, toque em <b>Ligar avisos no celular</b>.</li>
       </ol>
       <div class="qr"><img src="assets/qr-oi.svg" alt="Código para abrir esta página no celular"><small>abre esta página</small></div>
     </div>

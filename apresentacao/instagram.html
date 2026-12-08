@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Doce Pedaço · kit do Instagram</title>
+  <meta name="theme-color" content="#FFF9F5">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .w { max-width: 900px; margin: 0 auto; padding: 0 18px 90px; }
+    header { text-align: center; padding: 46px 0 20px; }
+    header .mao { font-size: 1.8rem; }
+    header h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 6px 0 10px; }
+    header p { color: var(--chocolate-2); max-width: 32em; margin: 0 auto; }
+    .indice { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 22px 0 6px; }
+    .indice a { text-decoration: none; background: #fff; border: 1.5px solid var(--linha); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: .84rem; color: var(--chocolate-2); }
+    .bloco { background: var(--leite); border-radius: 28px; padding: 26px 22px; box-shadow: var(--sombra); margin-top: 30px; position: relative; scroll-margin-top: 16px; }
+    .bloco .n { position: absolute; top: -14px; left: 22px; background: var(--morango); color: #fff; font-family: var(--f-mao); font-size: 1.3rem; font-weight: 700; padding: 0 14px 2px; border-radius: 999px; transform: rotate(-3deg); }
+    .bloco h2 { font-size: 1.55rem; margin: 6px 0 6px; }
+    .bloco > p, .bloco li { color: var(--chocolate-2); }
+    .bloco ol, .bloco ul { padding-left: 20px; margin: 8px 0 0; } .bloco li { margin: 6px 0; }
+    .dica { margin-top: 14px; background: var(--baunilha); border-radius: 14px; padding: 10px 14px; font-size: .92rem; }
+    .copiavel { position: relative; background: var(--papel-2); border: 1.5px dashed var(--rosa-borda); border-radius: 16px; padding: 12px 14px; margin: 10px 0; white-space: pre-line; font-size: .95rem; }
+    .copiavel .rot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-weight: 800; font-size: .8rem; color: var(--morango-escuro); text-transform: uppercase; letter-spacing: .06em; white-space: normal; }
+    .copiar { border: 0; background: var(--morango); color: #fff; font: inherit; font-weight: 800; font-size: .8rem; border-radius: 999px; padding: 5px 12px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+    .copiar.ok { background: var(--menta-2); }
+    .grade-arq { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin-top: 12px; }
+    .grade-arq figure { margin: 0; text-align: center; font-size: .82rem; font-weight: 800; }
+    .grade-arq img { width: 100%; border-radius: 14px; box-shadow: var(--sombra-adesivo); display: block; margin-bottom: 6px; }
+    .grade-arq a { color: var(--morango-escuro); }
+    .cap { aspect-ratio: 1; object-fit: cover; object-position: center; border-radius: 50% !important; }
+    /* prévia do perfil */
+    .celular { max-width: 380px; margin: 16px auto 0; background: #fff; border-radius: 34px; border: 9px solid #2b1814; padding: 16px 14px 14px; box-shadow: 0 26px 44px -24px rgba(58, 33, 28, .7); font-family: -apple-system, "Segoe UI", sans-serif; color: #111; }
+    .ig-topo { display: flex; align-items: center; gap: 18px; }
+    .ig-topo img { width: 82px; height: 82px; border-radius: 50%; }
+    .ig-num { display: flex; gap: 16px; text-align: center; font-size: .78rem; } .ig-num b { display: block; font-size: 1rem; }
+    .ig-bio { font-size: .82rem; margin: 10px 0 6px; white-space: pre-line; line-height: 1.35; } .ig-bio b { display: block; }
+    .ig-bio .cat { color: #737373; } .ig-bio a { color: #00376b; font-weight: 600; text-decoration: none; }
+    .ig-bts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .ig-bts span { background: #efefef; border-radius: 8px; text-align: center; font-size: .8rem; font-weight: 600; padding: 7px; }
+    .ig-dest { display: flex; gap: 12px; overflow-x: auto; margin: 14px 0 10px; padding-bottom: 4px; }
+    .ig-dest figure { margin: 0; text-align: center; font-size: .68rem; flex: none; width: 62px; }
+    .ig-dest img { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 2px solid #ddd; padding: 2px; background: #fff; }
+    .ig-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0 -14px -14px; }
+    .ig-grade div { aspect-ratio: 3 / 4; background-size: cover; background-position: center; position: relative; }
+    .ig-grade .reels { background: linear-gradient(135deg, #3a211c, #8c6b62); color: #fff; display: grid; place-items: center; text-align: center; font-size: .72rem; font-weight: 700; padding: 6px; }
+    .ig-grade i { position: absolute; top: 4px; right: 6px; font-style: normal; color: #fff; font-size: .7rem; font-weight: 900; text-shadow: 0 1px 3px #0008; }
+    /* posts */
+    .post { display: grid; gap: 16px; border-top: 1.5px dashed var(--linha); padding-top: 18px; margin-top: 18px; }
+    @media (min-width: 720px) { .post { grid-template-columns: 200px 1fr; } }
+    .post img { width: 100%; border-radius: 16px; box-shadow: var(--sombra-adesivo); }
+    .post h3 { margin: 0 0 2px; font-family: var(--f-display); font-size: 1.2rem; }
+    .post .quando { font-family: var(--f-mao); color: var(--morango); font-size: 1.2rem; }
+    .reels-caixa { aspect-ratio: 4 / 5; border-radius: 16px; background: linear-gradient(135deg, #3a211c, #8c6b62); color: #fff; display: grid; place-items: center; text-align: center; padding: 14px; font-weight: 800; }
+    .marcar { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; cursor: pointer; }
+    .marcar input { width: 22px; height: 22px; accent-color: var(--morango); flex: none; margin-top: 2px; }
+    .marcar.feito span { text-decoration: line-through; opacity: .6; }
+    .fim { text-align: center; margin-top: 44px; } .fim .script { font-size: 2.4rem; display: block; }
+    .voltar { display: inline-block; margin-top: 14px; }
+  </style>
+</head>
+<body>
+<div class="w">
+  <header>
+    <span class="mao">vitrine nova ♡</span>
+    <h1>Kit do Instagram</h1>
+    <p>Tudo pronto pra deixar o perfil da Doce Pedaço lindo e vendendo: nome, bio, foto, destaques, os 9 primeiros posts com legenda e a rotina da semana. É só seguir na ordem e ir marcando ✓</p>
+    <nav class="indice"><a href="#previa">como vai ficar</a><a href="#conta">conta</a><a href="#bio">bio e link</a><a href="#destaques">destaques</a><a href="#posts">9 primeiros posts</a><a href="#stories">stories</a><a href="#rotina">toda semana</a></nav>
+  </header>
+
+  <!-- PRÉVIA -->
+  <section class="bloco" id="previa"><span class="n">assim vai ficar</span>
+    <h2>O perfil pronto</h2>
+    <p>Uma prévia de como o perfil fica depois de seguir este kit (os números são de mentirinha).</p>
+    <div class="celular" aria-label="Prévia do perfil no Instagram">
+      <div class="ig-topo"><img src="instagram/perfil.png" alt="Foto de perfil">
+        <div class="ig-num"><span><b>9</b>posts</span><span><b>—</b>seguidores</span><span><b>—</b>seguindo</span></div></div>
+      <div class="ig-bio"><b>Doce Pedaço | Doces Artesanais</b><span class="cat">Confeitaria</span>
+<span id="bio-previa"></span>
+<a href="https://toobyq.github.io/doce-pedaco/">toobyq.github.io/doce-pedaco</a></div>
+      <div class="ig-bts"><span>Mensagem</span><span>WhatsApp</span></div>
+      <div class="ig-dest">
+        <figure><img src="instagram/capa-cardapio.jpg" alt="">Cardápio</figure><figure><img src="instagram/capa-pedidos.jpg" alt="">Como pedir</figure>
+        <figure><img src="instagram/capa-brownies.jpg" alt="">Brownies</figure><figure><img src="instagram/capa-cookies.jpg" alt="">Cookies</figure>
+        <figure><img src="instagram/capa-bolos.jpg" alt="">Bolos</figure><figure><img src="instagram/capa-clientes.jpg" alt="">Clientes</figure>
+        <figure><img src="instagram/capa-bastidores.jpg" alt="">Bastidores</figure><figure><img src="instagram/capa-entregas.jpg" alt="">Entregas</figure>
+      </div>
+      <div class="ig-grade">
+        <div style="background-image:url(../assets/artes/lancamento-3.jpg)"><i>9</i></div>
+        <div style="background-image:url(../assets/artes/bolo-formigueiro-post.jpg)"><i>8</i></div>
+        <div style="background-image:url(../assets/artes/lancamento-1.jpg)"><i>7</i></div>
+        <div style="background-image:url(../assets/artes/cookie-cake-post.jpg)"><i>6</i></div>
+        <div style="background-image:url(instagram/post-como-pedir.jpg)"><i>5</i></div>
+        <div style="background-image:url(../assets/artes/brownie-post.jpg)"><i>4</i></div>
+        <div style="background-image:url(../assets/artes/lancamento-2.jpg)"><i>3</i></div>
+        <div class="reels">▶ Reels<br>mãos na massa<i>2</i></div>
+        <div style="background-image:url(instagram/post-prazer.jpg)"><i>1</i></div>
+      </div>
+    </div>
+    <p class="dica">Os números mostram a ordem de postar: o <b>1</b> é o primeiro (fica embaixo) e o <b>9</b> é o último (fica em cima). Assim a grade alterna arte e foto e fica bonita.</p>
+  </section>
+
+  <!-- CONTA -->
+  <section class="bloco" id="conta"><span class="n">passo 1</span>
+    <h2>A conta</h2>
+    <label class="marcar" data-k="c1"><input type="checkbox"><span>Criar a conta (ou usar a que já existe) com o usuário abaixo. Se estiver ocupado, use uma das alternativas.</span></label>
+    <div class="copiavel"><span class="rot">Usuário (@)<button class="copiar">copiar</button></span><span>docepedaco</span></div>
+    <p class="small muted" style="margin:0">Alternativas: <b>docepedaco.doces</b> · <b>docepedaco_confeitaria</b> · <b>docepedaco.oficial</b></p>
+    <label class="marcar" data-k="c2"><input type="checkbox"><span><b>Mudar para conta profissional:</b> Perfil → ☰ → Configurações → <i>Para profissionais</i> (ou <i>Tipo de conta e ferramentas</i>) → <b>Mudar para conta profissional</b> → <b>Empresa</b> → categoria <b>Confeitaria</b>. É grátis e libera as estatísticas e o botão de WhatsApp.</span></label>
+    <label class="marcar" data-k="c3"><input type="checkbox"><span>Em <b>Editar perfil → Nome</b>, colocar o nome abaixo. Ele aparece na busca: quem procurar "doces artesanais" acha ela.</span></label>
+    <div class="copiavel"><span class="rot">Nome (até 30 letras)<button class="copiar">copiar</button></span><span>Doce Pedaço | Doces Artesanais</span></div>
+    <label class="marcar" data-k="c4"><input type="checkbox"><span><b>Foto de perfil:</b> baixe a imagem abaixo e use em <b>Editar perfil → Editar foto</b>. Ela já está centralizada para o círculo.</span></label>
+    <div class="grade-arq"><figure><img class="cap" src="instagram/perfil.png" alt="Foto de perfil"><a href="instagram/perfil.png" download>baixar foto</a></figure></div>
+    <p class="dica">Os nomes dos menus do Instagram mudam de vez em quando. Se não achar, procure na lupa das Configurações por "profissional".</p>
+  </section>
+
+  <!-- BIO -->
+  <section class="bloco" id="bio"><span class="n">passo 2</span>
+    <h2>Bio, link e WhatsApp</h2>
+    <label class="marcar" data-k="b1"><input type="checkbox"><span>Escolher uma bio e colar em <b>Editar perfil → Bio</b> (toque numa para ver na prévia lá em cima).</span></label>
+    <div id="bios"></div>
+    <label class="marcar" data-k="b2"><input type="checkbox"><span>Em <b>Editar perfil → Links → Adicionar link externo</b>, colar o link do site. É por ele que as clientes fazem os pedidos.</span></label>
+    <div class="copiavel"><span class="rot">Link da bio<button class="copiar">copiar</button></span><span>https://toobyq.github.io/doce-pedaco/</span></div>
+    <label class="marcar" data-k="b3"><input type="checkbox"><span><b>Botão de WhatsApp:</b> Editar perfil → <b>Botões de ação</b> (ou <i>Opções de contato</i>) → WhatsApp → o número da Doce Pedaço.</span></label>
+    <label class="marcar" data-k="b4"><input type="checkbox"><span>Colocar o <b>WhatsApp</b> e a <b>chave Pix</b> também no caderninho: <b>Ajustes</b>. Assim o site e as mensagens prontas já usam o número certo.</span></label>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="bloco" id="destaques"><span class="n">passo 3</span>
+    <h2>Destaques (as bolinhas)</h2>
+    <p>Destaque é story que fica salvo no perfil. Cada um precisa de pelo menos 1 story. Como criar: poste o story → toque em <b>Destacar</b> (coração) → <b>Novo</b> → nome. Depois, <b>Editar destaque → Editar capa</b> e escolha a capa abaixo (salve as capas no celular antes).</p>
+    <div class="grade-arq">
+      <figure><img class="cap" src="instagram/capa-cardapio.jpg" alt=""><a href="instagram/capa-cardapio.jpg" download>Cardápio</a></figure>
+      <figure><img class="cap" src="instagram/capa-pedidos.jpg" alt=""><a href="instagram/capa-pedidos.jpg" download>Como pedir</a></figure>
+      <figure><img class="cap" src="instagram/capa-brownies.jpg" alt=""><a href="instagram/capa-brownies.jpg" download>Brownies</a></figure>
+      <figure><img class="cap" src="instagram/capa-cookies.jpg" alt=""><a href="instagram/capa-cookies.jpg" download>Cookies</a></figure>
+      <figure><img class="cap" src="instagram/capa-bolos.jpg" alt=""><a href="instagram/capa-bolos.jpg" download>Bolos</a></figure>
+      <figure><img class="cap" src="instagram/capa-clientes.jpg" alt=""><a href="instagram/capa-clientes.jpg" download>Clientes</a></figure>
+      <figure><img class="cap" src="instagram/capa-bastidores.jpg" alt=""><a href="instagram/capa-bastidores.jpg" download>Bastidores</a></figure>
+      <figure><img class="cap" src="instagram/capa-entregas.jpg" alt=""><a href="instagram/capa-entregas.jpg" download>Entregas</a></figure>
+    </div>
+    <ul>
+      <li><b>Cardápio:</b> os stories dos doces (<a href="../assets/artes/brownie-story.jpg" download>brownie</a>, <a href="../assets/artes/cookie-cake-story.jpg" download>cookie cake</a>, <a href="../assets/artes/bolo-formigueiro-story.jpg" download>bolo formigueiro</a>) + a arte do cardápio do caderninho (Divulgação).</li>
+      <li><b>Como pedir:</b> a arte <a href="instagram/post-como-pedir.jpg" download>como pedir</a> + um story com a <b>figurinha de link</b> para o site.</li>
+      <li><b>Brownies, Cookies, Bolos:</b> fotos e vídeos de cada um (vai somando com o tempo).</li>
+      <li><b>Clientes:</b> prints de elogios (peça licença e esconda o número).</li>
+      <li><b>Bastidores:</b> a produção, a cozinha, o forno 🔥</li>
+      <li><b>Entregas:</b> embalagem, etiqueta, a caixinha saindo.</li>
+    </ul>
+    <p class="dica">Comece com <b>Cardápio</b>, <b>Como pedir</b> e <b>Clientes</b>. Os outros entram quando tiver story pra eles.</p>
+  </section>
+
+  <!-- POSTS -->
+  <section class="bloco" id="posts"><span class="n">passo 4</span>
+    <h2>Os 9 primeiros posts</h2>
+    <p><b>No dia da estreia</b>, poste o 1, o 2 e o 3 (assim o perfil já nasce com cara de loja). Depois, <b>um por dia</b>, na ordem. Bons horários: 11h–13h ou 18h–21h. Em cada legenda, troque <b>#SuaCidade</b> pelo nome da cidade (ajuda a achar clientes perto).</p>
+    <div id="lista-posts"></div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="bloco" id="stories"><span class="n">passo 5</span>
+    <h2>Stories da estreia</h2>
+    <ol>
+      <li><b>"Oi! Agora a Doce Pedaço tem Instagram 💗"</b>: uma foto dela ou das mãos na massa.</li>
+      <li>Story do <a href="../assets/artes/brownie-story.jpg" download>brownie</a> com a figurinha de <b>enquete</b>: "Brownie ou cookie?"</li>
+      <li>Arte <a href="instagram/post-como-pedir.jpg" download>como pedir</a> com a figurinha de <b>link</b> → site.</li>
+      <li>"Pedidos toda <b>terça</b>! Ativa o 🔔 do perfil pra não perder" (figurinha de contagem regressiva para a próxima terça).</li>
+    </ol>
+    <p class="dica">Toda terça, o caderninho lembra dos stories do dia de pedidos (manhã: "abriu!", tarde: "restam X vagas", noite: "últimas horas").</p>
+  </section>
+
+  <!-- ROTINA -->
+  <section class="bloco" id="rotina"><span class="n">depois</span>
+    <h2>Toda semana</h2>
+    <p>Não precisa inventar nada: o caderninho já tem tudo na aba <b>Divulgação</b> (posts da semana com legenda pronta, artes com as suas fotos) e na aba <b>Ideias</b> (o que está em alta, atualizado sozinho toda semana).</p>
+    <ul>
+      <li><b>Segunda:</b> abrir Divulgação, ver os posts da semana; tirar foto dos doces na luz da janela.</li>
+      <li><b>Terça:</b> dia de pedidos → 3 stories (abriu / restam vagas / últimas horas).</li>
+      <li><b>Quarta a sábado:</b> 2 ou 3 posts da Divulgação + bastidores nos stories (o timer do forno dá um ótimo story ⏲️).</li>
+      <li><b>Depois de cada entrega:</b> pedir foto e avaliação (o caderninho lembra e deixa a mensagem pronta).</li>
+      <li><b>Quando uma cliente pedir pelo Instagram:</b> anotar a origem "Instagram" no pedido. Em <b>Resultados</b> dá pra ver quanto o Instagram está vendendo.</li>
+    </ul>
+    <p class="dica">Ficou com dúvida de legenda? Peça ao <b>Pedacinho</b>: "me dá uma legenda pro brownie de Nutella".</p>
+  </section>
+
+  <div class="fim"><span class="script">agora é só brilhar ✨</span>
+    <a class="btn borda voltar" href="../oi.html">← voltar para o começo</a></div>
+</div>
+
+<script>
+const BIOS = [
+  "🧁 uma fornada por semana, feita com carinho\n🗓️ pedidos toda terça · entregas a partir de quinta\n🍫 brownies · cookies · bolos\n👇 cardápio da semana",
+  "doce pedaço ♡\nbrownie molhadinho, cookie que escorre e bolo de abraçar\n💌 pedidos só às terças (vagas limitadas!)\n👇",
+  "Confeitaria artesanal 💗\n🗓️ Terça: pedidos · Quinta+: entregas\n🛵 Entrega ou retirada\n✨ No 10º pedido, o docinho é presente!"
+];
+const HASH = "#docepedaco #brownie #cookies #bolocaseiro #confeitaria #docesartesanais #encomendas #feitocomcarinho #SuaCidade";
+const POSTS = [
+  { img: "instagram/post-prazer.jpg", titulo: "Prazer, Doce Pedaço", quando: "estreia",
+    legenda: "Prazer, Doce Pedaço 💗\nAqui tudo é feito à mão, em pequenas fornadas, com ingrediente de verdade e muito carinho.\nBrownies, cookies e bolos: uma fornada por semana, pedidos toda terça.\n\nQual você quer provar primeiro? Conta aqui 👇" },
+  { reels: true, titulo: "Reels: mãos na massa", quando: "estreia",
+    como: "Grave 6 a 8 cenas de 2 segundos: ovos, chocolate derretendo, massa na forma, forno, corte do brownie. Termine com a etiqueta. Use uma música em alta do próprio Instagram.",
+    legenda: "Do meu forno pra sua casa 🍫✨\nCada fornada é feita assim: devagar, com carinho e chocolate de verdade.\nPedidos toda terça pelo link da bio 💌" },
+  { img: "../assets/artes/lancamento-2.jpg", titulo: "Uma fornada por semana", quando: "estreia",
+    legenda: "Como funciona a Doce Pedaço 🗓️\n💌 Terça: pedidos pelo link da bio, o dia todo\n👩‍🍳 Quarta: mãos na massa\n🛵 Quinta em diante: retira ou recebe em casa\n\nAs vagas são limitadas, então corre na terça! Salva esse post pra lembrar 📌" },
+  { img: "../assets/artes/brownie-post.jpg", titulo: "Brownie", quando: "dia 2",
+    legenda: "Olha essa casquinha 🤤🍫\nBrownie molhadinho por dentro, crocante por fora, do jeitinho que tem que ser.\nMarca quem te deve um brownie 👇\n\nPedidos toda terça · link na bio" },
+  { img: "instagram/post-como-pedir.jpg", titulo: "Como fazer seu pedido", quando: "dia 3",
+    legenda: "Pedir é facinho 💌\n1. Toca no link da bio\n2. Escolhe seus doces e o dia\n3. Envia pelo WhatsApp: eu confirmo e preparo com carinho\n\nPedidos toda terça, entregas a partir de quinta!" },
+  { img: "../assets/artes/cookie-cake-post.jpg", titulo: "Cookie cake", quando: "dia 4",
+    legenda: "Cookie cake: o cookie que virou bolo 🍪🎂\nPerfeito pra aniversário, pra presentear ou pra comer de colher (sem julgamentos).\nEncomende pelo link da bio 💗" },
+  { img: "../assets/artes/lancamento-1.jpg", titulo: "Agora tem site", quando: "dia 5",
+    legenda: "Novidade fresquinha: agora a Doce Pedaço tem site! 🎉\nLá você vê o cardápio da semana, escolhe os doces, o dia, e o pedido chega certinho pra mim no WhatsApp.\nO link tá na bio ↑" },
+  { img: "../assets/artes/bolo-formigueiro-post.jpg", titulo: "Bolo formigueiro", quando: "dia 6",
+    legenda: "Bolo formigueiro de vó 🐜💗\nFofinho, cheio de granulado e com aquele cheirinho de café da tarde.\nQuem aí lembra da infância? 🥹\n\nPedidos toda terça · link na bio" },
+  { img: "../assets/artes/lancamento-3.jpg", titulo: "Cartão fidelidade", quando: "dia 7",
+    legenda: "Pra quem volta sempre 💗\nNa Doce Pedaço tem cartão fidelidade: no 10º pedido, o docinho é presente! 🎁\nE nem precisa guardar cartãozinho: eu anoto tudo aqui.\n\nMarca aquela amiga que já tá quase lá 👇" }
+];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const caixa = (rot, txt) => `<div class="copiavel"><span class="rot">${rot}<button class="copiar">copiar</button></span><span>${esc(txt)}</span></div>`;
+document.getElementById("bios").innerHTML = BIOS.map((b, i) => caixa(`Bio ${i + 1} · ${[...b].length}/150 <button class="copiar" data-ver="${i}" style="background:var(--lavanda-2)">ver na prévia</button>`, b)).join("");
+document.getElementById("bio-previa").textContent = BIOS[0];
+document.getElementById("lista-posts").innerHTML = POSTS.map((p, i) => `<div class="post">
+  ${p.reels ? `<div class="reels-caixa">▶ Reels<br>gravado por você<br>(vídeo vertical)</div>` : `<a href="${p.img}" download><img src="${p.img}" alt="${esc(p.titulo)}" loading="lazy"></a>`}
+  <div><span class="quando">post ${i + 1} · ${p.quando}</span><h3>${esc(p.titulo)}</h3>
+    ${p.como ? `<p class="small" style="margin:4px 0 0"><b>Como gravar:</b> ${esc(p.como)}</p>` : `<a class="small" href="${p.img}" download>baixar a imagem</a>`}
+    ${caixa("Legenda", p.legenda + "\n\n" + HASH)}
+    <label class="marcar" data-k="p${i}"><input type="checkbox"><span>Postei!</span></label></div></div>`).join("");
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".copiar"); if (!b) return;
+  if (b.dataset.ver) { document.getElementById("bio-previa").textContent = BIOS[b.dataset.ver]; document.getElementById("previa").scrollIntoView({ behavior: "smooth" }); return; }
+  const txt = b.closest(".copiavel").querySelector(":scope > span:last-child").textContent;
+  try { await navigator.clipboard.writeText(txt); } catch { const t = document.createElement("textarea"); t.value = txt; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const o = b.textContent; b.textContent = "copiado ✓"; b.classList.add("ok"); setTimeout(() => { b.textContent = o; b.classList.remove("ok"); }, 1600);
+});
+// checklist guardado neste aparelho
+const K = "docepedaco:insta-kit"; const feitos = JSON.parse(localStorage.getItem(K) || "{}");
+document.querySelectorAll(".marcar").forEach((l) => {
+  const c = l.querySelector("input"); c.checked = !!feitos[l.dataset.k]; l.classList.toggle("feito", c.checked);
+  c.addEventListener("change", () => { feitos[l.dataset.k] = c.checked; localStorage.setItem(K, JSON.stringify(feitos)); l.classList.toggle("feito", c.checked); });
+});
+</script>
+</body>
+</html>

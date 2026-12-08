@@ -57,6 +57,7 @@ const P = {
   resultados: '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
   ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   mais: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  forno: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5V6"/>',
   fornada: '<rect x="3.5" y="4.5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17"/><rect x="7" y="12.5" width="10" height="4.5" rx="1.5"/><path d="M7 7h.01M10 7h.01"/>',
   coracao: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
   ideias: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/>',
@@ -336,10 +337,10 @@ function baixar(nome, conteudo, tipo) {
 }
 
 const MENU = [
-  ["inicio", "Início"], ["fornada", "Fornada"], ["pedidos", "Pedidos"], ["agenda", "Agenda"], ["clientes", "Clientes"], ["cardapio", "Cardápio"], ["ideias", "Ideias"],
+  ["inicio", "Início"], ["fornada", "Fornada"], ["forno", "Forno"], ["pedidos", "Pedidos"], ["agenda", "Agenda"], ["clientes", "Clientes"], ["cardapio", "Cardápio"], ["ideias", "Ideias"],
   ["-"], ["divulgacao", "Divulgação"], ["rotina", "Rotina"], ["resultados", "Resultados"], ["ajustes", "Ajustes"]
 ];
-const MAIS = [["agenda", "Agenda"], ["clientes", "Clientes"], ["cardapio", "Cardápio"], ["ideias", "Ideias"], ["divulgacao", "Divulgação"], ["rotina", "Rotina"], ["resultados", "Resultados"], ["ajustes", "Ajustes"]];
+const MAIS = [["forno", "Forno ⏲️"], ["agenda", "Agenda"], ["clientes", "Clientes"], ["cardapio", "Cardápio"], ["ideias", "Ideias"], ["divulgacao", "Divulgação"], ["rotina", "Rotina"], ["resultados", "Resultados"], ["ajustes", "Ajustes"]];
 function desenharMenus(rota) {
   const pend = S ? lembretes().filter((l) => l.data <= hoje()).length : 0;
   const novos = S ? S.pedidos.filter((p) => p.status === "novo").length : 0;
@@ -791,6 +792,10 @@ TELAS.agenda = () => {
   ${abaAgenda === "tarefas" ? (tarefas || `<div class="card vazio secao"><span class="script">tudo em dia!</span>Os lembretes aparecem aqui sozinhos quando entram pedidos.</div>`)
     : (producao ? `<p class="muted small" style="margin:12px 0 0">Quantidades somadas por dia de produção (1 dia antes da entrega; muda em Ajustes).</p>${producao}` : `<div class="card vazio secao"><span class="script">sem produção</span>Nada para produzir nos próximos 7 dias.</div>`)}`;
 };
+
+/* ---------------- FORNO (timer; o código fica em forno.js) ---------------- */
+TELAS.forno = () => (window.DPForno ? DPForno.tela() : `<div class="card vazio">O timer do forno não carregou. Recarregue a página.</div>`);
+TELAS.forno.montar = () => window.DPForno && DPForno.montar();
 
 /* ---------------- FORNADA ---------------- */
 function avisoPublicacao() {
@@ -1510,7 +1515,7 @@ const ACOES = {
       cardapio: S.produtos.map(({ id, categoria, nome, descricao, preco, custo, antecedencia, ativo: at, naFornada, limite, tags, foto }) => ({ id, categoria, nome, descricao, preco, custo, antecedencia, ativo: at, naFornada, limite, tags, foto })) };
     baixar("config.js", `/* Gerado pelo app Doce Pedaço em ${new Date().toLocaleString("pt-BR")} */\nwindow.DP_CONFIG = ${JSON.stringify(cf, null, 2)};\n`, "text/javascript");
   },
-  notificacoes: async () => { const r = await Notification.requestPermission(); if (r === "granted") { S.config.avisoNotificado = null; salvar(); avisarDoDia(); toast("Avisos ativados 🔔"); } render(); },
+  notificacoes: async () => { const r = await Notification.requestPermission(); if (r === "granted") { S.config.avisoNotificado = null; salvar(); avisarDoDia(); toast("Avisos ativados 🔔"); if (window.DPForno) DPForno.ligarPush(true); } render(); },
   "apagar-exemplos": () => confirmar("Apagar os dados de exemplo?", "Apagar exemplos", () => {
     S.clientes = S.clientes.filter((c) => !c.exemplo); S.pedidos = S.pedidos.filter((p) => !p.exemplo); S.lembretes = S.lembretes.filter((l) => !l.exemplo);
     if (!S.pedidos.length) S.proximoNumero = 1; salvar(); render(); toast("Exemplos apagados"); }),
@@ -1575,7 +1580,7 @@ setInterval(() => { if (S && document.visibilityState === "visible" && !$("#folh
 /* ---------------- API interna (usada pelo assistente Pedacinho) ---------------- */
 setTimeout(() => { if (window.DPAssistente) DPAssistente.iniciar(); }, 0);
 window.DPApp = {
-  estado: () => S, salvar, render, toast, abrirZap, copiar,
+  estado: () => S, salvar, render, toast, abrirZap, copiar, abrirFolha, fecharFolha,
   total, saldo, situacaoPg, nomeStatus, STATUS, pedido, cliente, produto, categorias, statsCliente,
   lembretes, mensagem, linkZap, telefone, situFornada, pedidosDaFornada, fornadaDe, diasParaPedido, vitrine,
   hoje, addDias, difDias, fmtData, fmtDataCurta, relativo, brl, normal, uid, primeiroNome, resumoItens, ativo,

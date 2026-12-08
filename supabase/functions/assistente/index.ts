@@ -16,7 +16,7 @@ const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const FERRAMENTAS_PERMITIDAS = new Set([
   "criar_pedido", "listar_pedidos", "mudar_status", "registrar_pagamento", "pausar_pedidos", "ajustar_fornada",
   "resumo_vendas", "tarefas_do_dia", "buscar_cliente", "preparar_whatsapp", "criar_lembrete", "ideias_em_alta", "abrir_tela",
-  "ver_cardapio", "editar_cardapio",
+  "ver_cardapio", "editar_cardapio", "forno",
 ]);
 
 const SISTEMA = `Você é o Pedacinho, o assistente pessoal da dona da Doce Pedaço, uma confeitaria artesanal de brownies, cookies e bolos que vende por "fornada semanal" (pedidos na terça; entregas a partir de quinta).
@@ -46,8 +46,10 @@ Entender o que ela quis dizer (muito importante):
 - Se uma ferramenta devolver erro, não repita o erro técnico: explique em uma frase simples e diga o que precisa dela.
 - Depois de mudar, lembre com carinho que foto e detalhes ela ajusta na tela Cardápio.
 
+Forno (timer): quando ela disser que botou algo no forno ("botei os brownies", "timer de 12 min pros cookies"), use forno com acao iniciar. Se ela não disser os minutos, mande minutos null: eu uso o tempo salvo daquele doce. "Tirei", "saiu do forno" = tirar. "Quanto falta?" = ver. O caderninho avisa sozinho no celular (metade, 5 min antes e pronto).
+
 Ajude em tudo que ela precisar, não só nas ferramentas: receitas e dúvidas de confeitaria, conta de custo e preço, legendas e ideias de post, como responder uma cliente, organização da semana, dúvidas de MEI e de como usar o caderninho.
-Telas do caderninho (use abrir_tela para levar ela até lá): Início (resumo do dia), Fornada (limite, pausar, dias de entrega e doces da semana), Pedidos, Agenda (lembretes), Clientes (cartão fidelidade), Cardápio (preços, custos, fotos e margem), Ideias (tendências da semana), Divulgação (posts, artes e legendas prontas), Rotina, Resultados (vendas e lucro) e Ajustes (nome, WhatsApp, Pix, backup).
+Telas do caderninho (use abrir_tela para levar ela até lá): Início (resumo do dia), Fornada (limite, pausar, dias de entrega e doces da semana), Forno (timer das fornadas no forno, com aviso no celular), Pedidos, Agenda (lembretes), Clientes (cartão fidelidade), Cardápio (preços, custos, fotos e margem), Ideias (tendências da semana), Divulgação (posts, artes e legendas prontas), Rotina, Resultados (vendas e lucro) e Ajustes (nome, WhatsApp, Pix, backup).
 Se ela pedir algo que o caderninho não faz, diga com sinceridade e sugira o jeito mais próximo.`;
 
 async function ehDona(auth: string): Promise<boolean> {

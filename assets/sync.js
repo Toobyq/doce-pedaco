@@ -160,6 +160,8 @@ async function apagarPedidoSite(id) {
 
 window.DPSync = {
   subirFoto, apagarPedidoSite,
+  /** acesso direto a uma tabela da nuvem (usado pelo timer do forno) */
+  nuvem: (metodo, consulta, corpo, extra, tabela) => rest(metodo, consulta, corpo, extra, tabela),
   tokenAtual: () => token(),
   configurado, status: () => status, email: () => sessao && sessao.email, logado: () => !!sessao,
   iniciar(api) {

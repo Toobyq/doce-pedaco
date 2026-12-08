@@ -437,3 +437,56 @@ body.sem-app #pedacinho-btn { display: none; }
   #pedacinho-btn span { width: 50px; height: 50px; padding: 5px; }
   #pedacinho-btn i { display: none; }
 }
+
+/* ---------- Forno (timer) ---------- */
+.forno-aviso, .forno-ok { transform: rotate(-.5deg); margin-bottom: 18px; }
+.forno-ok { background: var(--menta); }
+.forno-ok .mao { color: #22573f; }
+.forno-lista { display: grid; gap: 14px; margin-bottom: 18px; }
+@media (min-width: 900px) { .forno-lista { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); } }
+.forno-timer { display: flex; gap: 16px; align-items: center; }
+.forno-timer.pronto { background: var(--rosa-etiqueta); animation: forno-pisca 1.2s ease-in-out infinite; }
+@keyframes forno-pisca { 50% { box-shadow: 0 0 0 4px var(--morango), var(--sombra); } }
+.forno-anel { position: relative; width: 128px; height: 128px; flex: none; }
+.forno-anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.forno-anel .trilho { fill: none; stroke: var(--rosa-etiqueta); stroke-width: 10; }
+.forno-anel .barra-anel { fill: none; stroke: var(--morango); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.forno-timer.pronto .trilho { stroke: #fff; }
+.forno-anel-meio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+.forno-ico { font-size: 1.3rem; }
+.forno-resta { font-family: var(--f-display); font-size: 1.65rem; font-variant-numeric: tabular-nums; color: var(--chocolate); }
+.forno-anel-meio small { font-size: .72rem; color: var(--cacau); }
+.forno-info { min-width: 0; flex: 1; }
+.forno-info h3 { margin: 0 0 2px; font-family: var(--f-display); font-size: 1.2rem; }
+.forno-info p { margin: 0 0 4px; }
+.forno-info .acoes { margin-top: 8px; flex-wrap: wrap; gap: 6px; }
+.forno-nuvem { color: var(--menta-2); font-weight: 700; }
+@media (max-width: 520px) { .forno-timer { flex-direction: column; text-align: center; } .forno-info .acoes { justify-content: center; } }
+.forno-receitas { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.forno-receita { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border: 2px solid var(--linha); border-radius: var(--raio-p); background: var(--leite); cursor: pointer; font: inherit; color: var(--chocolate); transition: transform .15s, border-color .15s; }
+.forno-receita:hover, .forno-receita:focus-visible { transform: translateY(-2px); border-color: var(--rosa); }
+.forno-receita:active { transform: scale(.97); }
+.forno-receita .ico { font-size: 1.9rem; }
+.forno-receita small { color: var(--cacau); }
+.forno-receita.outro { border-style: dashed; }
+.forno-min { display: flex; gap: 8px; align-items: center; }
+.forno-min input { text-align: center; font-size: 1.4rem; font-weight: 800; max-width: 110px; }
+.forno-min .btn { width: 48px; justify-content: center; font-size: 1.3rem; }
+.forno-ed { display: grid; grid-template-columns: 58px 1fr 70px auto auto; gap: 6px; align-items: center; margin-bottom: 8px; }
+.forno-ed select, .forno-ed input { padding: 8px; }
+.btn.grande { font-size: 1.1rem; padding: 14px 22px; }
+#forno-pilula { position: fixed; left: 14px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 44; display: flex; align-items: center; gap: 6px; padding: 8px 14px 8px 10px; border-radius: 999px; background: var(--chocolate); color: #fff; text-decoration: none; box-shadow: 0 12px 26px -10px rgba(58, 33, 28, .7); max-width: 60vw; }
+#forno-pilula b { font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+#forno-pilula small { opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#forno-pilula.pronto { background: var(--morango); animation: forno-pula .8s ease-in-out infinite; }
+@keyframes forno-pula { 50% { transform: scale(1.07); } }
+@media (min-width: 900px) { #forno-pilula { bottom: 24px; left: auto; right: 110px; } }
+#forno-alarme { position: fixed; inset: 0; z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(58, 33, 28, .6); }
+#forno-alarme.aberto { display: flex; }
+.forno-alarme-caixa { background: var(--papel) var(--papel-textura); border-radius: 28px; padding: 26px 22px 16px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); animation: forno-entra .4s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes forno-entra { from { transform: scale(.7); opacity: 0; } }
+.forno-alarme-ico { font-size: 3.6rem; animation: forno-pula .7s ease-in-out infinite; }
+.forno-alarme-caixa h2 { font-family: var(--f-display); font-size: 1.8rem; margin: 2px 0 4px; }
+.forno-alarme-caixa .acoes { justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.link-silenciar { margin-top: 12px; background: none; border: 0; color: var(--cacau); text-decoration: underline; cursor: pointer; font: inherit; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .forno-timer.pronto, #forno-pilula.pronto, .forno-alarme-ico, .forno-alarme-caixa { animation: none; } }

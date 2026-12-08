@@ -53,8 +53,11 @@ const FERRAMENTAS = [
         categoria: str("ex.: Brownies, Cookies, Bolos, Kits ou uma nova"), descricao: str("frase curtinha e gostosa"), preco: { type: ["number", "null"], description: "preço de venda em reais" },
         custo: { type: ["number", "null"], description: "ingredientes + embalagem, em reais" }, antecedencia: { type: ["integer", "null"], description: "dias para produzir" },
         selos: { type: ["array", "null"], items: { type: "string", enum: ["vegano", "sem glúten", "sem lactose", "low carb", "sem açúcar"] } } } } },
+  { name: "forno", description: "Timer do forno. acao: iniciar (bota uma fornada pra assar: precisa de nome e minutos; se ela não disser os minutos, use null que eu uso o tempo salvo daquele doce), ver (o que está assando e quanto falta), tirar (ela tirou do forno), cancelar (desistiu do timer). O caderninho avisa no celular na metade, 5 min antes e quando fica pronto.",
+    input_schema: { type: "object", additionalProperties: false, required: ["acao"], properties: { acao: { type: "string", enum: ["iniciar", "ver", "tirar", "cancelar"] },
+      nome: str("o que está no forno, ex.: Brownie"), minutos: { type: ["number", "null"] }, quantidade: str("ex.: 2 formas") } } },
   { name: "abrir_tela", description: "Abre uma tela do caderninho.",
-    input_schema: { type: "object", additionalProperties: false, required: ["tela"], properties: { tela: { type: "string", enum: ["inicio", "fornada", "pedidos", "agenda", "clientes", "cardapio", "ideias", "divulgacao", "rotina", "resultados", "ajustes"] } } } }
+    input_schema: { type: "object", additionalProperties: false, required: ["tela"], properties: { tela: { type: "string", enum: ["inicio", "fornada", "forno", "pedidos", "agenda", "clientes", "cardapio", "ideias", "divulgacao", "rotina", "resultados", "ajustes"] } } } }
 ].map((t) => (RIGIDAS.has(t.name) ? { ...t, strict: true } : t));
 // "strict" garante o formato exato, mas a API aceita no máximo 16 campos que podem ser null
 // (somando todas as ferramentas rígidas) e 24 opcionais. Só as que mexem em dados importantes são rígidas;
@@ -161,6 +164,26 @@ const EXEC = {
     const fone = (c || {}).telefone;
     cartoes.push({ tipo: "zap", fone, msg, titulo: `💬 Mensagem pra ${c ? A().primeiroNome(c.nome) : "cliente"}`, sub: msg.slice(0, 140) + (msg.length > 140 ? "…" : "") });
     return { ok: true, mensagem_pronta: msg, observacao: "Ela precisa tocar no botão para abrir o WhatsApp e enviar." };
+  },
+  forno({ acao, nome, minutos, quantidade }) {
+    const F = window.DPForno; if (!F) return { erro: "O timer do forno não carregou. Recarregue a página." };
+    const n = A().normal(nome || "").replace(/s\b/g, "");
+    const acha = (L) => L.find((x) => A().normal(x.nome) === A().normal(nome || "")) || (n && L.find((x) => A().normal(x.nome).replace(/s\b/g, "").includes(n) || n.includes(A().normal(x.nome).replace(/s\b/g, "").split(" ")[0])));
+    if (acao === "ver") { cartoes.push({ tipo: "tela", h: "#forno", titulo: "⏲️ Forno", sub: `${F.ativos().length} no forno` }); return { no_forno: F.ativos() }; }
+    if (acao === "tirar" || acao === "cancelar") {
+      const L = F.ativos(); const t = acha(L) || (L.length === 1 ? L[0] : null);
+      if (!t) return L.length ? { erro: `Qual? No forno tem: ${L.map((x) => x.nome).join(", ")}` } : { erro: "Não tem nada no forno agora." };
+      if (acao === "tirar") F.tirar(t.id); else F.cancelar(t.id);
+      return { ok: true, nome: t.nome };
+    }
+    const r = acha(F.receitas()); const min = Number(minutos) > 0 ? Number(minutos) : r ? r.min : null;
+    if (!nome && !r) return { erro: "O que vai pro forno?" };
+    if (!min) return { erro: `Quantos minutos pro ${nome}?`, falta: "minutos" };
+    const igual = r && nome && A().normal(r.nome).replace(/s\b/g, "") === n;
+    const t = F.iniciar({ nome: !nome || igual ? r.nome : nome.charAt(0).toUpperCase() + nome.slice(1), min, qtd: quantidade || "", ico: r ? r.ico : "🔥" });
+    if (!t) return { erro: "Não consegui começar: confere os minutos (até 600)." };
+    cartoes.push({ tipo: "tela", h: "#forno", titulo: `🔥 ${t.nome} no forno`, sub: `${min} min · sai às ${F.ativos().find((x) => x.id === t.id).sai_as}` });
+    return { ok: true, nome: t.nome, minutos: min, sai_as: F.ativos().find((x) => x.id === t.id).sai_as, avisa_no_celular: F.avisosLigados() };
   },
   criar_lembrete({ texto, data, hora }) {
     if (!texto) return { erro: "Lembrar de quê?" }; data = /^\d{4}-\d{2}-\d{2}$/.test(data || "") ? data : A().hoje();
@@ -293,7 +316,37 @@ function basico(original) {
         pd.opcoes.find((o) => n.split(" ").filter((w) => w.length > 2).every((w) => A().normal(o).includes(w)));
       if (escolhido) return cardapio({ ...pd.input, produto: escolhido });
     }
+    if (pd.tipo === "forno-min" && reais(t) != null && t.replace(/[^a-z]/g, "").replace(/minutos?|min|uns|umas|e|meia|hora/g, "").length < 4) {
+      const m = /hora/.test(t) ? reais(t) * 60 + (/meia/.test(t) ? 30 : 0) : reais(t);
+      return forno({ acao: "iniciar", nome: pd.nome, minutos: m, quantidade: "" });
+    }
     // não parecia resposta: segue como pedido novo
+  }
+  // ---- forno (timer) ----
+  function forno(input) {
+    const r = executar("forno", { nome: null, minutos: null, quantidade: null, ...input });
+    if (r.falta === "minutos") { pendente = { tipo: "forno-min", nome: input.nome }; return `${r.erro} ⏲️\n(é só mandar o número, tipo "25")`; }
+    if (r.erro) return r.erro;
+    if (input.acao === "tirar") return `${r.nome} fora do forno! 💗 Anotei em "Hoje no forno".`;
+    if (input.acao === "cancelar") return `Cancelei o timer do ${r.nome}.`;
+    if (input.acao === "ver") return r.no_forno.length ? "No forno agora:" + r.no_forno.map((x) => `\n${x.pronto ? "✅" : "🔥"} ${x.nome}: ${x.pronto ? "já está pronto!" : `faltam ${x.falta} (sai às ${x.sai_as})`}`).join("") : "Nada no forno agora 🙂";
+    return `🔥 ${r.nome} no forno! ${r.minutos} min, sai às ${r.sai_as}.\n${r.avisa_no_celular ? "Eu te chamo no celular na metade, 5 min antes e quando ficar pronto 🔔" : "Eu aviso aqui no caderninho (deixa ele aberto). Pra avisar com o celular bloqueado, liga os avisos na tela Forno 🔔"}`;
+  }
+  const temForno = window.DPForno && DPForno.ativos().length > 0;
+  if (/\b(forno|timer|temporizador|assando|assar)\b/.test(t) || (temForno && /^(e )?(quanto falta|falta quanto|ta pronto|ja ta pronto|tirei)\b/.test(t))) {
+    const PREP = "(?:de|do|da|dos|das|o|a|os|as|pro|pra|pros|pras|para|no|na|nos|nas|um|uma|uns|umas|e|meia)";
+    const nomeF = (x) => x.replace(/\b(?:de|por|com|em|uns|umas)?\s*\d+(?:[.,]\d+)?\s*(?:minutos?|min|m|horas?|h)\b/g, " ")
+      .replace(/\b(coloca|colocar|bota|botar|poe|liga|ligar|inicia|iniciar|comeca|comecar|marca|marcar|timer|temporizador|forno|botei|coloquei|assar|assando|agora|ai|pf|vai|vou|ta|ja|entrou|tirei|tira|tirar|cancela|cancelar|desliga|quanto|falta|tem|esta|ver|saiu|ficou|pronto|por favor)\b/g, " ")
+      .replace(/[.!?,]/g, " ").replace(/\s{2,}/g, " ").trim()
+      .replace(new RegExp(`^(?:${PREP}\\s+)+`), "").replace(new RegExp(`(?:\\s+${PREP})+$`), "").replace(new RegExp(`^${PREP}$`), "").trim();
+    const mins = t.match(/(\d+(?:[.,]\d+)?)\s*(?:minutos?|min|m)\b/); const horas = t.match(/(\d+)\s*h(?:ora)?s?\b/);
+    if (/\b(quanto falta|falta quanto|ta pronto|o que (tem|ta|esta) no forno|tem algo no forno|como (ta|esta) o forno)\b/.test(t)) return forno({ acao: "ver" });
+    if (/\b(tirei|tira|tirar|saiu|ficou pronto)\b/.test(t)) return forno({ acao: "tirar", nome: nomeF(t) || null });
+    if (/\b(cancela|cancelar|desliga|para o timer)\b/.test(t)) return forno({ acao: "cancelar", nome: nomeF(t) || null });
+    const m = mins ? parseFloat(mins[1].replace(",", ".")) : horas ? Number(horas[1]) * 60 + (/meia/.test(t) ? 30 : 0) : null;
+    const nm = nomeF(String(original).toLowerCase().replace(/\b(está|já|tá|aí|põe|começa|começar)\b/g, " "));
+    if (nm || m) return forno({ acao: "iniciar", nome: nm || null, minutos: m });
+    return forno({ acao: "ver" });
   }
   const PRECO = "(?:r\\$\\s*)?(\\d+(?:[.,]\\d{1,2})?)";
   let c = t.match(new RegExp(`(?:muda|mudar|altera|alterar|coloca|colocar|poe|bota|atualiza|sobe|subir|baixa|baixar|aumenta|aumentar|diminui|diminuir|troca|trocar|ajusta|ajustar)\\w*\\s+(?:o\\s+)?(?:preco|valor)\\s+d[oa]s?\\s+(.+?)\\s+(?:pra|para|por|em|a)\\s+${PRECO}`)) ||

@@ -20,7 +20,9 @@ window.DP_CONFIG = {
   // Sincronização entre computador e iPhone (Supabase, grátis).
   // Passo a passo em docs/SINCRONIZACAO.md. Vazio = dados só no aparelho.
   // A "chave" aqui é a chave PÚBLICA (anon/publishable): pode ficar no site.
-  nuvem: { url: "https://gayobhqqgcxzkapuqyga.supabase.co", chave: "sb_publishable_aQ1ft-8PcuxuOlzaWWTVEA_GBDC7uPJ" },
+  nuvem: { url: "https://gayobhqqgcxzkapuqyga.supabase.co", chave: "sb_publishable_aQ1ft-8PcuxuOlzaWWTVEA_GBDC7uPJ",
+    // chave PÚBLICA dos avisos do forno (Web Push / VAPID). A privada fica só nos segredos da nuvem.
+    avisos: "BNen8fLYXEiUF1KD8thxJUFqx1QkCVV_CMtFS12a8-MaD1cSiCXX5KoZF-sTwK_xiW0jvpsmM20te5IQ0XMl5c8" },
   // Regras da fornada semanal (o painel muda isso em "Fornada").
   // Pedidos na terça (opcional: quarta de manhã); entregas a partir de quinta.
   fornada: {

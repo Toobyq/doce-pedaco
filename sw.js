@@ -1,8 +1,8 @@
 /* Doce Pedaço — service worker: deixa o app abrir sem internet.
    Estratégia: mostra a versão guardada e busca a nova em segundo plano. */
-const VERSAO = "dp-v9";
+const VERSAO = "dp-v10";
 const ARQUIVOS = ["./", "index.html", "painel.html", "manifest.webmanifest", "assets/style.css", "assets/app.css", "assets/site.css",
-  "assets/config.js", "assets/conteudo.js", "assets/fornada.js", "assets/mimos.js", "assets/ideias.js", "assets/interativo.js", "assets/assistente.js", "assets/artes/brownie-post.jpg", "assets/app.js", "assets/sync.js", "assets/site.js",
+  "assets/config.js", "assets/conteudo.js", "assets/fornada.js", "assets/mimos.js", "assets/ideias.js", "assets/interativo.js", "assets/assistente.js", "assets/artes/brownie-post.jpg", "assets/app.js", "assets/sync.js", "assets/forno.js", "assets/site.js",
   "assets/logo.svg", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -24,7 +24,23 @@ self.addEventListener("fetch", (e) => {
       .catch(() => c.match(e.request, { ignoreSearch: local }))
   ));
 });
+/* Avisos do forno vindos da nuvem (Web Push): aparecem mesmo com o celular bloqueado. */
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { titulo: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.titulo || "Doce Pedaço", {
+    body: d.corpo || "", icon: "assets/icon-192.png", badge: "assets/icon-192.png",
+    tag: d.tag || "forno", renotify: true, requireInteraction: /pronto|forno\?/i.test(d.titulo || ""),
+    vibrate: [300, 120, 300, 120, 600], data: { url: d.url || "./painel.html#forno" }
+  }));
+});
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: "window" }).then((ws) => ws.length ? ws[0].focus() : self.clients.openWindow("./painel.html#inicio")));
+  const url = (e.notification.data && e.notification.data.url) || "./painel.html#inicio";
+  const hash = url.includes("#") ? "#" + url.split("#")[1] : "";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((ws) => {
+    const w = ws.find((c) => c.url.includes("painel.html")) || ws[0];
+    if (w) { if (hash) w.postMessage({ ir: hash }); return w.focus(); }
+    return self.clients.openWindow(url);
+  }));
 });
