@@ -13,7 +13,7 @@ window.DP_CONFIG = {
   whatsapp: "",
 
   // Usuário do Instagram, sem @
-  instagram: "docepedaco",
+  instagram: "docepedacocb",
 
   cidade: "",
 
