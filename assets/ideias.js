@@ -4,10 +4,10 @@
    Preços e custos são SUGESTÕES para começar; ajuste à região.
    ============================================================ */
 window.DP_IDEIAS = {
-  atualizadoEm: "2026-12-13T07:10:00-03:00",
+  atualizadoEm: "2026-12-14T07:10:00-03:00",
   // proximaRevisao: a rotina diária confere novidades; às segundas revisa tudo
-  semana: "7 a 13 de dezembro de 2026",
-  resumo: "Na última semana antes do Natal, o panetone segue na frente, com receitas clássicas, toque cítrico e o brownietone como aposta fácil de fornada. Para a virada, sobremesas geladas e banoffee em potinho podem ser montados de véspera, e o bolo de reis já aparece nos cardápios para o Dia de Reis (6 de janeiro). O cupuaçu e a empadinha assada completam as novidades.",
+  semana: "14 a 20 de dezembro de 2026",
+  resumo: "Faltando pouco para o Natal, o panetone segue na frente, com receitas clássicas, fermentação natural e toque cítrico, e o brownietone é uma aposta fácil de fornada. Para a virada, sobremesas geladas, banoffee e tortas frias de limão ou maracujá combinam com o calor e podem ser montadas de véspera. O bolo de reis já aparece nos cardápios para 6 de janeiro, e o cupuaçu mostra a força dos sabores brasileiros.",
 
   emAlta: [
     {"titulo": "Panetone: receitas clássicas, fermentação natural e toque cítrico", "texto": "A Exame ouviu confeiteiros: o panetone deste ano retoma receitas clássicas, com fermentação natural, chocolates especiais e sabores brasileiros. O Guia da Semana cita um panetone de limão e laranja entre os lançamentos de 2026. Um panetone trufado individual acompanha essa vontade de sabor afetivo.", "fonte": {"nome": "Exame", "url": "https://exame.com/casual/tendencias-de-panetone-para-2026/"}, "ideia": "panetone-trufado"},
@@ -16,7 +16,7 @@ window.DP_IDEIAS = {
     {"titulo": "Dia de Reis: bolo de reis pequeno com encomenda antecipada", "texto": "O Diário do Rio (9 de dezembro) noticia uma confeitaria com bolo de reis de 16 cm no cardápio de fim de ano, com encomenda feita com 48 horas de antecedência. O Dia de Reis é 6 de janeiro (quarta-feira): dá para abrir encomendas de uma versão mini já em dezembro.", "fonte": {"nome": "Diário do Rio", "url": "https://diariodorio.com/gastronomia/2026/12/09/confeitaria-lanca-bolos-decorados-e-chocotones-de-natal-com-opcoes-a-partir-de-rs-1990.html"}, "ideia": "bolo-reis"},
     {"titulo": "Cupuaçu e sabores brasileiros nos doces de Natal", "texto": "O Diário do Litoral aponta panetones de 2026 com cupuaçu, gergelim preto e pistache, além de recheios inspirados em doces brasileiros. O cupuaçu cabe bem num bolo no pote de chocolate.", "fonte": {"nome": "Diário do Litoral", "url": "https://www.diariodolitoral.com.br/variedades/natal-de-2026-tera-panetones-com-cupuacu-gergelim-preto-e-pistache-alem-de-recheios-inspirados-em-sobremesas-famosas-e-doces-brasileiros/"}, "ideia": "bolo-cumaru"},
     {"titulo": "Empadinha assada ganha espaço nos salgados de festa", "texto": "Um guia da Labra diz que em 2026 a tendência é equilibrar fritos e assados, e que empadinhas e esfihas assadas ganham espaço por serem mais leves e práticas. Dá para testar recheios diferentes do frango.", "fonte": {"nome": "Labra", "url": "https://labra.com.br/?p=12183"}, "ideia": "empadinha"},
-    {"titulo": "Low carb, pouco açúcar e plant-based crescem", "texto": "O Supervarejo afirma que a busca por alimentos low carb, low sugar e plant-based leva os supermercados a ampliar essas categorias. Brownie low carb e opções veganas seguem com espaço na fornada.", "fonte": {"nome": "Supervarejo", "url": "https://supervarejo.com.br/especial/demanda-por-alimentos-low-carb-low-sugar-e-plant-based-desafia-estrategia-dos-supermercados"}, "ideia": "brw-lowcarb"}
+    {"titulo": "Limão e maracujá em tortas frias para o verão", "texto": "A Tenda Atacado sugere tortas frias como sobremesas de verão, entre elas a torta de limão, que equilibra doce e cítrico, e o cheesecake com cobertura de maracujá. Combina com as ceias de dezembro e dá para fazer em potinho.", "fonte": {"nome": "Tenda Atacado", "url": "https://www.tendaatacado.com.br/dicas/sobremesas-de-verao/"}, "ideia": "torta-limao-pote"}
   ],
 
   fontes: [
@@ -65,6 +65,8 @@ window.DP_IDEIAS = {
     {"nome":"Bolos decorados e chocotones de Natal (Diário do Rio)","url":"https://diariodorio.com/gastronomia/2026/12/09/confeitaria-lanca-bolos-decorados-e-chocotones-de-natal-com-opcoes-a-partir-de-rs-1990.html"},
     {"nome":"Panetones em 2026: lançamentos (Guia da Semana)","url":"https://www.guiadasemana.com.br/gastronomia/galeria/melhores-panetones-chocotones-recheados-2026"},
     {"nome":"Confeitaria de Natal e renda extra, brownietone (Diário do Pará)","url":"https://diariodopara.com.br/belem/confeitaria-a-doce-magia-do-natal-que-garante-renda-extra/"},
+    {"nome":"Sobremesas de verão, tortas frias (Tenda Atacado)","url":"https://www.tendaatacado.com.br/dicas/sobremesas-de-verao/"},
+    {"nome":"Bolo nuvem e tendências para 2027 (TNH1)","url":"https://www.tnh1.com.br/noticia/nid/do-bolo-nuvem-ao-smash-taco-5-tendencias-gastronomicas-que-devem-conquistar-os-brasileiros-em-2027-10087/"},
     {"nome":"Confeitaria e festas devem movimentar R$ 21 bi (Gironews)","url":"https://gironews.com/food-service/confeitaria-e-festas-devem-movimentar-r-21-bilhoes-neste-ano-aponta-levantamento/"}
   ],
 
@@ -108,7 +110,7 @@ window.DP_IDEIAS = {
       descricao: "Moedas de chocolate douradas em saquinho, para a ceia da virada.",
       dica: "Forminha de silicone de moeda, chocolate ao leite e pó dourado comestível. Saquinho com 8 e etiqueta de 'bom 2027!'.",
       preco: 15, custo: 4.5, validade: "30 dias", dificuldade: 1 },
-    { id: "banoffee-pote", aba: "doces", categoria: "Potes", nome: "Banoffee no pote", emAlta: false, tags: ["Réveillon"],
+    { id: "banoffee-pote", aba: "doces", categoria: "Potes", nome: "Banoffee no pote", emAlta: true, tags: ["Réveillon"],
       descricao: "Camadas de biscoito, doce de leite, banana e chantilly num potinho gelado.",
       dica: "Monta no dia anterior e deixa na geladeira. Banana por cima só na hora, para não escurecer.",
       preco: 17, custo: 5.5, validade: "2 dias (geladeira)", dificuldade: 1 },
@@ -120,6 +122,10 @@ window.DP_IDEIAS = {
       descricao: "Sabor brasileiro em alta: creme de cupuaçu com bolo de chocolate.",
       dica: "A polpa de cupuaçu congelada é fácil de achar. Creme: polpa, leite condensado e creme de leite, batidos.",
       preco: 17, custo: 6, validade: "3 dias (geladeira)", dificuldade: 1 },
+    { id: "torta-limao-pote", aba: "doces", categoria: "Potes", nome: "Torta de limão no pote", emAlta: true, tags: ["Réveillon"],
+      descricao: "Base de biscoito, creme gelado de limão e topo de chantilly, fresquinha para o calor de dezembro.",
+      dica: "Creme de leite condensado, creme de leite e suco de limão (engrossa sozinho). Monta de véspera e raspa casca de limão por cima só na entrega.",
+      preco: 16, custo: 5, validade: "3 dias (geladeira)", dificuldade: 1 },
     { id: "matcha-morango", aba: "doces", categoria: "Potes", nome: "Pote de matcha com morango", emAlta: false, tags: [],
       descricao: "Creme de matcha, morangos frescos e bolo branco. Pra quem gosta de novidade.",
       dica: "Pouco matcha (1 colher de chá por receita de creme) pra não amargar. Testa primeiro com amigas!",
@@ -129,7 +135,7 @@ window.DP_IDEIAS = {
       descricao: "Rosca macia com frutas cristalizadas e açúcar por cima, em tamanho pequeno para 2 pessoas.",
       dica: "Massa de pão doce com raspas de laranja. Entregue na semana de 6 de janeiro e avise as encomendas já em dezembro.",
       preco: 38, custo: 13, validade: "3 dias", dificuldade: 3 },
-    { id: "brownietone", aba: "doces", categoria: "Natal", nome: "Brownie em formato de panetone", emAlta: false, tags: ["Natal"],
+    { id: "brownietone", aba: "doces", categoria: "Natal", nome: "Brownie em formato de panetone", emAlta: true, tags: ["Natal"],
       descricao: "Brownie úmido assado em forma de panetone, com ganache e frutas secas por cima.",
       dica: "Use forma de papel de panetone pequena e asse em temperatura baixa. Teste uma vez antes de vender.",
       preco: 24, custo: 8, validade: "5 dias", dificuldade: 2 },
