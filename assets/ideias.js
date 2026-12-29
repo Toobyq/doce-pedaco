@@ -4,10 +4,10 @@
    Preços e custos são SUGESTÕES para começar; ajuste à região.
    ============================================================ */
 window.DP_IDEIAS = {
-  atualizadoEm: "2026-12-28T07:15:00-03:00",
+  atualizadoEm: "2026-12-29T07:10:00-03:00",
   // proximaRevisao: a rotina diária confere novidades; às segundas revisa tudo
   semana: "28 de dezembro de 2026 a 3 de janeiro de 2027",
-  resumo: "Semana da virada: confeitarias do Rio fecham pedidos de Réveillon em 29/12, então vale encerrar a lista da fornada logo. Logo depois vem o Dia de Reis (quarta, 6/1). Para 2027, as apostas são entremets, recheios cremosos com texturas diferentes e o toque doce e salgado.",
+  resumo: "Hoje é o último dia para fechar pedidos de Réveillon em várias confeitarias do Rio, e o Dia de Reis (quarta, 6/1) já pede mini bolo de reis na fornada. Para 2027, entremets e recheios cremosos com texturas contrastantes seguem em alta, e nos salgados de festa os assados e minis ganham espaço.",
 
   emAlta: [
     {"titulo": "Réveillon: pedidos fecham em 29/12", "texto": "Torta&Cia e Baked, no Rio, recebem encomendas de Réveillon até 29 de dezembro. Vale fechar a lista de moedinhas e potinhos da virada ainda hoje ou amanhã.", "fonte": {"nome": "Diário do Rio", "url": "https://diariodorio.com/gastronomia/2026/11/23/sobremesas-de-natal-2026-torta-cia-apresenta-menu-especial.html"}, "ideia": "moedas-chocolate"},
@@ -16,7 +16,7 @@ window.DP_IDEIAS = {
     {"titulo": "Recheios cremosos e contraste de texturas", "texto": "Segundo o Taste Tomorrow 2027, da Puratos, recheios cremosos e a combinação de texturas estão entre as principais tendências mundiais da confeitaria. Um cheesecake no pote com farofa crocante segue essa linha.", "fonte": {"nome": "FoodNavigator", "url": "https://www.foodnavigator.com/Article/2026/12/23/puratos-reveals-whats-next-for-bakery-in-2027/"}, "ideia": "cheesecake-pote"},
     {"titulo": "Swalty: doce com salgado", "texto": "Reportagem do Correio da Manhã (junho de 2026) descreve o swalty, a mistura deliberada de doce e salgado. Um cookie de parmesão com geleia ou um brownie com flor de sal entram nessa onda.", "fonte": {"nome": "Correio da Manhã", "url": "https://www.correiodamanha.com.br/cultura/gastronomia/2026/06/293518-e-doce-e-salgado-nao-e-swalty.html"}, "ideia": "cookie-parmesao"},
     {"titulo": "Bolo-pudim, a febre da internet", "texto": "A Band chamou o bolo-pudim de novo 'morango do amor' e a Catraca Livre mostra a Sodiê Doces lançando a versão nas lojas. Dá para testar em fatias ou no pote.", "fonte": {"nome": "Band", "url": "https://www.band.com.br/receitas/noticias/bolo-pudim-e-o-novo-morango-do-amor-conheca-a-nova-tendencia-gastronomica-de-2026-202605182045"}, "ideia": "bolo-pudim"},
-    {"titulo": "Gelato ganha espaço nas sobremesas", "texto": "O Gironews conta que o gelato deixou de ser só acompanhamento e passa a compor sobremesas na confeitaria brasileira. Para o calor, um pote de sobremesa gelada cabe bem.", "fonte": {"nome": "Gironews", "url": "https://gironews.com/food-service/gelato-ganha-protagonismo-na-confeitaria-brasileira/"}, "ideia": "banoffee-pote"}
+    {"titulo": "Salgados assados e minis ganham espaço", "texto": "Um guia de salgados de festa do Labra (2026) diz que a tendência é equilibrar fritos e assados, com empadinhas e esfihas ganhando espaço por serem mais leves e práticos, e cita mini quiche e versões gourmet. Combina com a empadinha e a mini quiche da fornada.", "fonte": {"nome": "Labra", "url": "https://labra.com.br/?p=12183"}, "ideia": "empadinha"}
   ],
 
   fontes: [
