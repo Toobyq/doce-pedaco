@@ -4,13 +4,13 @@
    Preços e custos são SUGESTÕES para começar; ajuste à região.
    ============================================================ */
 window.DP_IDEIAS = {
-  atualizadoEm: "2026-12-29T07:10:00-03:00",
+  atualizadoEm: "2026-12-30T07:10:00-03:00",
   // proximaRevisao: a rotina diária confere novidades; às segundas revisa tudo
   semana: "28 de dezembro de 2026 a 3 de janeiro de 2027",
-  resumo: "Hoje é o último dia para fechar pedidos de Réveillon em várias confeitarias do Rio, e o Dia de Reis (quarta, 6/1) já pede mini bolo de reis na fornada. Para 2027, entremets e recheios cremosos com texturas contrastantes seguem em alta, e nos salgados de festa os assados e minis ganham espaço.",
+  resumo: "Virou o ano quase: o Dia de Reis (quarta, 6/1) ainda dá tempo de entrar na fornada com mini bolo de reis, e o Carnaval de 2027 cai na terça, 9 de fevereiro, pedindo doces mais leves e refrescantes. Entremets, recheios cremosos e contraste de texturas seguem como apostas para 2027.",
 
   emAlta: [
-    {"titulo": "Réveillon: pedidos fecham em 29/12", "texto": "Torta&Cia e Baked, no Rio, recebem encomendas de Réveillon até 29 de dezembro. Vale fechar a lista de moedinhas e potinhos da virada ainda hoje ou amanhã.", "fonte": {"nome": "Diário do Rio", "url": "https://diariodorio.com/gastronomia/2026/11/23/sobremesas-de-natal-2026-torta-cia-apresenta-menu-especial.html"}, "ideia": "moedas-chocolate"},
+    {"titulo": "Carnaval em 9 de fevereiro: doces leves", "texto": "Uma lista do Seu Dinheiro, baseada no calendário do Sebrae, marca o Carnaval de 2027 na terça, 9 de fevereiro. Um guia do Sebrae para padarias e confeitarias (edição de 2023) sugere receitas mais leves e refrescantes nessa época. Uma torta de limão no pote combina.", "fonte": {"nome": "Seu Dinheiro", "url": "https://www.seudinheiro.com/2026/seu-negocio/carnaval-dia-das-maes-copa-feminina-formula-1-e-outras-datas-devem-movimentar-os-negocios-em-2027-como-se-preparar-giov/"}, "ideia": "torta-limao-pote"},
     {"titulo": "Bolo de reis: preços de R$ 85 a R$ 157", "texto": "O Diário do Rio mostra que o 6 de janeiro cai numa quarta-feira em 2027 e que confeitarias cariocas como Café Cardin, Confeitaria Kurt e Farro preparam bolos de reis entre R$ 85 e R$ 157. Um mini bolo de reis cabe bem na primeira fornada do ano.", "fonte": {"nome": "Diário do Rio", "url": "https://diariodorio.com/gastronomia/2026/12/25/bolo-de-reis-com-medalha-de-sao-bento-e-receita-de-familia-e-atracao-na-zona-sul-do-rio.html"}, "ideia": "bolo-reis"},
     {"titulo": "Entremets entre as apostas de 2027", "texto": "O Metrópoles ouviu o chef André Rochadel, que aponta os entremets, sobremesas em camadas que combinam diferentes preparações e texturas, como uma das principais apostas da confeitaria em 2027. Uma versão mini cabe na fornada.", "fonte": {"nome": "Metrópoles", "url": "https://www.metropoles.com/vida-e-estilo/o-que-vai-bombar-na-gastronomia-em-2027-chef-revela-principais-apostas"}, "ideia": "entremet-mini"},
     {"titulo": "Recheios cremosos e contraste de texturas", "texto": "Segundo o Taste Tomorrow 2027, da Puratos, recheios cremosos e a combinação de texturas estão entre as principais tendências mundiais da confeitaria. Um cheesecake no pote com farofa crocante segue essa linha.", "fonte": {"nome": "FoodNavigator", "url": "https://www.foodnavigator.com/Article/2026/12/23/puratos-reveals-whats-next-for-bakery-in-2027/"}, "ideia": "cheesecake-pote"},
@@ -20,6 +20,7 @@ window.DP_IDEIAS = {
   ],
 
   fontes: [
+    {"nome":"Datas de 2027 que movimentam o comércio (Seu Dinheiro)","url":"https://www.seudinheiro.com/2026/seu-negocio/carnaval-dia-das-maes-copa-feminina-formula-1-e-outras-datas-devem-movimentar-os-negocios-em-2027-como-se-preparar-giov/"},
     {"nome":"Bolo-pudim, o novo morango do amor (Band)","url":"https://www.band.com.br/receitas/noticias/bolo-pudim-e-o-novo-morango-do-amor-conheca-a-nova-tendencia-gastronomica-de-2026-202605182045"},
     {"nome":"Puratos e o futuro da padaria em 2027 (FoodNavigator)","url":"https://www.foodnavigator.com/Article/2026/12/23/puratos-reveals-whats-next-for-bakery-in-2027/"},
     {"nome":"Doce e salgado: swalty (Correio da Manhã)","url":"https://www.correiodamanha.com.br/cultura/gastronomia/2026/06/293518-e-doce-e-salgado-nao-e-swalty.html"},
