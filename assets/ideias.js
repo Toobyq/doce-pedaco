@@ -4,7 +4,7 @@
    Preços e custos são SUGESTÕES para começar; ajuste à região.
    ============================================================ */
 window.DP_IDEIAS = {
-  atualizadoEm: "2027-01-01T07:10:00-03:00",
+  atualizadoEm: "2027-01-02T07:10:00-03:00",
   // proximaRevisao: a rotina diária confere novidades; às segundas revisa tudo
   semana: "28 de dezembro de 2026 a 3 de janeiro de 2027",
   resumo: "Feliz 2027! Ainda dá tempo de entrar com o mini bolo de reis para o Dia de Reis (quarta, 6/1), e o Carnaval (terça, 9/2) pede doces mais leves. Para o ano, bolo nuvem, entremets e recheios cremosos com contraste de texturas seguem como apostas.",
@@ -15,7 +15,7 @@ window.DP_IDEIAS = {
     {"titulo": "Entremets entre as apostas de 2027", "texto": "O Metrópoles ouviu o chef André Rochadel, que aponta os entremets, sobremesas em camadas que combinam diferentes preparações e texturas, como uma das principais apostas da confeitaria em 2027. Uma versão mini cabe na fornada.", "fonte": {"nome": "Metrópoles", "url": "https://www.metropoles.com/vida-e-estilo/o-que-vai-bombar-na-gastronomia-em-2027-chef-revela-principais-apostas"}, "ideia": "entremet-mini"},
     {"titulo": "Recheios cremosos e contraste de texturas", "texto": "Segundo o Taste Tomorrow 2027, da Puratos, recheios cremosos e a combinação de texturas estão entre as principais tendências mundiais da confeitaria. Um cheesecake no pote com farofa crocante segue essa linha.", "fonte": {"nome": "FoodNavigator", "url": "https://www.foodnavigator.com/Article/2026/12/23/puratos-reveals-whats-next-for-bakery-in-2027/"}, "ideia": "cheesecake-pote"},
     {"titulo": "Bolo nuvem segue como aposta de 2027", "texto": "O TNH1 lista o bolo nuvem entre as 5 tendências gastronômicas que devem conquistar os brasileiros em 2027, e a Sodiê Doces já lançou o Minibolo Nuvem, individual, a partir de R$ 26,90. Um bolinho individual nesse estilo pode entrar na fornada.", "fonte": {"nome": "TNH1", "url": "https://www.tnh1.com.br/noticia/nid/do-bolo-nuvem-ao-smash-taco-5-tendencias-gastronomicas-que-devem-conquistar-os-brasileiros-em-2027-10087/"}, "ideia": "bolo-pudim"},
-    {"titulo": "Bolo-pudim, a febre da internet", "texto": "A Band chamou o bolo-pudim de novo 'morango do amor' e a Catraca Livre mostra a Sodiê Doces lançando a versão nas lojas. Dá para testar em fatias ou no pote.", "fonte": {"nome": "Band", "url": "https://www.band.com.br/receitas/noticias/bolo-pudim-e-o-novo-morango-do-amor-conheca-a-nova-tendencia-gastronomica-de-2026-202605182045"}, "ideia": "bolo-pudim"},
+    {"titulo": "Doces veganos vão além do público vegano", "texto": "Uma reportagem da Band sobre a Páscoa de 2026 diz que o interesse por chocolates e doces veganos ultrapassa a comunidade vegana, e as profissionais ouvidas veem o segmento ganhando espaço e vendas. Um brownie vegano pode entrar na fornada.", "fonte": {"nome": "Band", "url": "https://www.band.com.br/band-multi/campinas-e-regiao/noticias/chocolates-veganos-ganham-espaco-e-impulsionam-vendas-na-pascoa-202604011654"}, "ideia": "brw-vegano"},
     {"titulo": "Salgados assados e minis ganham espaço", "texto": "Um guia de salgados de festa do Labra (2026) diz que a tendência é equilibrar fritos e assados, com empadinhas e esfihas ganhando espaço por serem mais leves e práticos, e cita mini quiche e versões gourmet. Combina com a empadinha e a mini quiche da fornada.", "fonte": {"nome": "Labra", "url": "https://labra.com.br/?p=12183"}, "ideia": "empadinha"}
   ],
 
